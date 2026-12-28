@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop CHAOS skateboard decks and independent skate goods.">
+  <title>Shop Decks & Goods — CHAOS Skateboards</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><p>INDEPENDENT BY NATURE. BUILT TO SKATE.</p></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="wordmark" aria-label="CHAOS home">CHAOS<span>.</span></a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="index.html" class="nav-link">Home</a><a href="products.html" class="nav-link active" aria-current="page">Products</a><a href="team.html" class="nav-link">Team</a><a href="news.html" class="nav-link">News</a><a href="about.html" class="nav-link">About</a></nav>
+      <div class="header-actions">
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle color theme"><span data-theme-icon>◐</span> <span data-theme-label>Dark</span></button>
+        <button class="cart-trigger" data-cart-open type="button" aria-label="Open shopping cart">CART (<span data-cart-count>0</span>)</button>
+        <button class="mobile-menu-trigger" data-mobile-toggle type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" data-mobile-nav aria-label="Mobile navigation" hidden><a href="index.html" class="nav-link">Home</a><a href="products.html" class="nav-link active" aria-current="page">Products</a><a href="team.html" class="nav-link">Team</a><a href="news.html" class="nav-link">News</a><a href="about.html" class="nav-link">About</a></nav>
+  </header>
+  <main>
+<style>
+.product-toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--border);font:10px var(--font-mono);color:var(--muted);text-transform:uppercase}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:30px 0 90px}
+.product-card{border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column}
+.product-art{height:310px;background:#242421;display:grid;place-items:center;position:relative;overflow:hidden}
+.deck-shape{width:105px;height:255px;border-radius:48% 48% 43% 43%;border:7px solid #b47c48;background:repeating-linear-gradient(90deg,#d7a873 0 12px,#b77d49 13px 20px);transform:rotate(18deg);box-shadow:18px 18px 0 rgba(0,0,0,.2);position:relative}
+.deck-shape:after{content:attr(data-mark);position:absolute;inset:0;display:grid;place-items:center;font:43px var(--font-display);color:#29221b;writing-mode:vertical-rl}
+.product-art.alt .deck-shape{background:repeating-linear-gradient(90deg,#d8d0c2 0 12px,#9f9584 13px 20px);transform:rotate(-18deg)}
+.product-art.red .deck-shape{background:repeating-linear-gradient(90deg,#bd342d 0 12px,#77231f 13px 20px);border-color:#d49a64}
+.product-info{padding:20px;display:flex;flex-direction:column;flex:1}
+.product-meta{font:10px var(--font-mono);color:var(--accent);letter-spacing:.1em}
+.product-info h2{font:30px/.95 var(--font-display);text-transform:uppercase;margin:12px 0 8px}
+.product-info p{font-size:12px;color:var(--muted);line-height:1.7;flex:1}
+.product-buy{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}
+.product-price{font:14px var(--font-mono)}
+.product-buy button{border:0;background:var(--accent);color:#fff;padding:12px 14px;font:10px var(--font-mono);cursor:pointer}
+.product-buy button:hover{filter:brightness(1.15)}
+@media(max-width:850px){.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.product-grid{grid-template-columns:1fr}.product-art{height:280px}}
+</style>
+<section class="page-shell"><div class="page-intro"><div class="eyebrow">THE CHAOS SUPPLY / HARDWARE FOR YOUR NEXT SESSION</div><h1>Decks & goods.</h1><p>Simple essentials for people who spend more time skating than talking about skating. Explore the sample CHAOS collection below.</p></div>
+<div class="product-toolbar"><span>01 — 06 / DECK COLLECTION</span><span>DEMO CATALOG · PRICES IN USD</span></div>
+<div class="product-grid">
+  <article class="product-card"><div class="product-art"><div class="deck-shape" data-mark="CHAOS"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.25"</span><h2>Core Chaos Deck</h2><p>All-around street shape with a classic concave profile. A dependable daily driver for your regular spots.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Core Chaos Deck — 8.25" data-price="59">ADD TO CART +</button></div></div></article>
+  <article class="product-card"><div class="product-art alt"><div class="deck-shape" data-mark="NO RULES"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.0"</span><h2>No Rules Deck</h2><p>A versatile shape for technical street skating, ledges, and everything you find along the way.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="No Rules Deck — 8.0" data-price="59">ADD TO CART +</button></div></div></article>
+  <article class="product-card"><div class="product-art red"><div class="deck-shape" data-mark="DISORDER"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.5"</span><h2>Disorder Deck</h2><p>A little more platform under your feet for bigger setups and a confident ride.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Disorder Deck — 8.5" data-price="59">ADD TO CART +</button></div></div></article>
+  <article class="product-card"><div class="product-art alt"><div class="deck-shape" data-mark="STATIC"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.25"</span><h2>Static Deck</h2><p>Clean graphics and a familiar shape. Built for sessions that don't end when the sun goes down.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Static Deck — 8.25" data-price="59">ADD TO CART +</button></div></div></article>
+  <article class="product-card"><div class="product-art red"><div class="deck-shape" data-mark="AFTERHOURS"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.25"</span><h2>Afterhours Deck</h2><p>For the last-light push and the one-more-try mindset. A classic board with a loud graphic.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Afterhours Deck — 8.25" data-price="59">ADD TO CART +</button></div></div></article>
+  <article class="product-card"><div class="product-art"><div class="deck-shape" data-mark="CHAOS"></div></div><div class="product-info"><span class="product-meta">APPAREL / ONE SIZE FITS MOST</span><h2>Chaos Beanie</h2><p>A low-key staple for early starts, late finishes, and cold mornings at the spot.</p><div class="product-buy"><span class="product-price">$24.00</span><button data-add-to-cart data-product-name="Chaos Beanie" data-price="24">ADD TO CART +</button></div></div></article>
+</div></section>
+</main>
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div class="newsletter-copy"><div class="eyebrow">STAY IN THE LOOP</div><h2>DON'T MISS THE CHAOS.</h2><p>New decks, new drops, videos, and everything in between.</p></div>
+      <form class="newsletter-form" data-newsletter-form>
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" placeholder="YOUR EMAIL ADDRESS" required>
+        <button type="submit">SIGN UP →</button>
+        <p data-newsletter-message aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a href="index.html" class="wordmark">CHAOS<span>.</span></a><p>Independent skateboarding.<br>Built for the chaos.</p></div>
+      <div class="footer-column"><h4>EXPLORE</h4><a href="products.html">Products</a><a href="team.html">Team</a><a href="news.html">News</a><a href="about.html">About</a></div>
+      <div class="footer-column"><h4>CONTACT</h4><a href="mailto:info@chaosskateboards.com">Email Us</a><a href="about.html#inquiries">Wholesale Inquiries</a></div>
+      <div class="footer-column"><h4>FOLLOW</h4><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year></span> CHAOS SKATEBOARDS.</span><span>INDEPENDENT BY NATURE.</span></div>
+  </footer>
+  <div class="drawer-overlay" data-cart-overlay></div>
+  <aside class="cart-drawer" data-cart-drawer aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header"><h2>YOUR CART</h2><button type="button" data-cart-close aria-label="Close cart">×</button></div>
+    <div class="cart-items" data-cart-items></div>
+    <div class="cart-footer">
+      <div class="cart-subtotal"><span>SUBTOTAL</span><strong data-cart-subtotal>$0.00</strong></div>
+      <p class="cart-note">Shipping and taxes calculated at checkout.</p>
+      <button class="cart-checkout" data-cart-checkout type="button">CHECK OUT</button>
+      <p data-checkout-message aria-live="polite"></p>
+      <button class="cart-clear" data-cart-clear type="button">CLEAR CART</button>
+    </div>
+  </aside>
+  <script src="app.js"></script>
+  <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+</body>
+</html>

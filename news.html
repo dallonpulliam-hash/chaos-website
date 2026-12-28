@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stories, articles, and video premiere notes from the CHAOS skateboarding zine.">
+  <title>Newsprint — CHAOS Skateboards</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><p>INDEPENDENT BY NATURE. BUILT TO SKATE.</p></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="wordmark" aria-label="CHAOS home">CHAOS<span>.</span></a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="index.html" class="nav-link">Home</a><a href="products.html" class="nav-link">Products</a><a href="team.html" class="nav-link">Team</a><a href="news.html" class="nav-link active" aria-current="page">News</a><a href="about.html" class="nav-link">About</a></nav>
+      <div class="header-actions">
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle color theme"><span data-theme-icon>◐</span> <span data-theme-label>Dark</span></button>
+        <button class="cart-trigger" data-cart-open type="button" aria-label="Open shopping cart">CART (<span data-cart-count>0</span>)</button>
+        <button class="mobile-menu-trigger" data-mobile-toggle type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" data-mobile-nav aria-label="Mobile navigation" hidden><a href="index.html" class="nav-link">Home</a><a href="products.html" class="nav-link">Products</a><a href="team.html" class="nav-link">Team</a><a href="news.html" class="nav-link active" aria-current="page">News</a><a href="about.html" class="nav-link">About</a></nav>
+  </header>
+  <main>
+<style>
+.news-masthead{padding:58px 0 25px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:end;gap:20px}
+.news-masthead h1{font:clamp(75px,13vw,160px)/.78 var(--font-display);margin:18px 0 0;text-transform:uppercase}
+.news-masthead p{font:10px var(--font-mono);color:var(--muted);letter-spacing:.1em}
+.feature-story{display:grid;grid-template-columns:1.2fr .8fr;border-bottom:1px solid var(--border);margin-bottom:55px}
+.feature-art{min-height:410px;background:#262521;display:grid;place-items:center;overflow:hidden;position:relative}
+.feature-art:before{content:'FIELD NOTES';font:clamp(60px,10vw,125px)/.8 var(--font-display);color:#38362f;transform:rotate(-12deg)}
+.feature-art strong{position:absolute;font:clamp(60px,9vw,110px)/.8 var(--font-display);color:var(--accent);transform:rotate(-9deg);text-align:center}
+.feature-copy{padding:clamp(25px,5vw,65px);display:flex;flex-direction:column;justify-content:center}
+.story-meta{font:10px var(--font-mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.feature-copy h2{font:clamp(42px,6vw,76px)/.88 var(--font-display);text-transform:uppercase;margin:20px 0}
+.feature-copy p{color:var(--muted);font-size:14px;line-height:1.8}
+.read-button{align-self:flex-start;border:0;border-bottom:1px solid var(--accent);background:none;padding:10px 0;color:var(--text);font:11px var(--font-mono);cursor:pointer;text-transform:uppercase;margin-top:12px}
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;padding:0 0 85px}
+.story-card{border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column}
+.story-art{aspect-ratio:16/10;background:linear-gradient(135deg,#37352f,#1c1c1a);display:grid;place-items:center;font:clamp(45px,7vw,75px) var(--font-display);color:#555047}
+.story-card:nth-child(3n+2) .story-art{background:linear-gradient(135deg,#402923,#211a18)}
+.story-card:nth-child(3n) .story-art{background:linear-gradient(135deg,#26322e,#171d1b)}
+.story-copy{padding:20px;display:flex;flex-direction:column;flex:1}
+.story-copy h3{font:29px/.92 var(--font-display);text-transform:uppercase;margin:13px 0}
+.story-copy p{font-size:12px;line-height:1.7;color:var(--muted);flex:1}
+.story-copy .read-button{align-self:flex-start}
+.story-modal{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:20px}
+.story-modal.is-open{display:flex}
+.modal-panel{width:min(760px,100%);max-height:90vh;overflow:auto;background:var(--bg);border:1px solid var(--border);padding:clamp(22px,5vw,50px);position:relative}
+.modal-close{position:sticky;top:0;float:right;border:1px solid var(--border);background:var(--surface);width:36px;height:36px;cursor:pointer;font-size:22px}
+.modal-panel h2{font:clamp(42px,7vw,76px)/.9 var(--font-display);text-transform:uppercase;margin:20px 45px 25px 0}
+.modal-body p{color:var(--muted);font-size:14px;line-height:1.9}
+@media(max-width:850px){.feature-story{grid-template-columns:1fr}.feature-art{min-height:300px}.story-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.news-masthead{align-items:flex-start;flex-direction:column}.story-grid{grid-template-columns:1fr}}
+</style>
+<section class="page-shell">
+  <div class="news-masthead"><div><div class="eyebrow">THE CHAOS ZINE / STORIES FROM THE SCENE</div><h1>Newsprint.</h1></div><p>ISSUE 001 / INDEPENDENT BY NATURE</p></div>
+  <article class="feature-story">
+    <div class="feature-art" role="img" aria-label="Editorial graphic for the featured CHAOS story"><strong>MAKE<br>YOUR<br>OWN<br>LANE.</strong></div>
+    <div class="feature-copy"><span class="story-meta">FEATURED STORY / BRAND NOTES</span><h2>Why we keep coming back.</h2><p>It's never just about the trick. It's the people, the places, the persistence, and the feeling that keeps skateboarding moving forward.</p><button class="read-button" data-story="featured">READ THE STORY →</button></div>
+  </article>
+  <div class="section-kicker">LATEST / ARTICLES & SESSION TAPES</div>
+  <div class="story-grid">
+    <article class="story-card"><div class="story-art" aria-hidden="true">01</div><div class="story-copy"><span class="story-meta">FIELD NOTES / 4 MIN READ</span><h3>Concrete is a canvas.</h3><p>Finding possibility in overlooked corners, familiar plazas, and rough little spots.</p><button class="read-button" data-story="concrete">READ ARTICLE →</button></div></article>
+    <article class="story-card"><div class="story-art" aria-hidden="true">02</div><div class="story-copy"><span class="story-meta">BUILD / 3 MIN READ</span><h3>What's under your feet.</h3><p>A closer look at the familiar seven-ply maple deck construction.</p><button class="read-button" data-story="deck">READ ARTICLE →</button></div></article>
+    <article class="story-card"><div class="story-art" aria-hidden="true">03</div><div class="story-copy"><span class="story-meta">CREW / 5 MIN READ</span><h3>Make room for everyone.</h3><p>Good sessions happen when skaters share space, knowledge, and encouragement.</p><button class="read-button" data-story="community">READ ARTICLE →</button></div></article>
+    <article class="story-card"><div class="story-art" aria-hidden="true">▶</div><div class="story-copy"><span class="story-meta">VIDEO PREMIERE / SESSION TAPE</span><h3>After the lights come on.</h3><p>A sample video-premiere feature for night sessions and downtown lines.</p><button class="read-button" data-story="video1">VIEW PREMIERE NOTES →</button></div></article>
+    <article class="story-card"><div class="story-art" aria-hidden="true">▶</div><div class="story-copy"><span class="story-meta">VIDEO PREMIERE / RAW CUT</span><h3>One more try.</h3><p>The makes, the misses, and the small victories that make a session.</p><button class="read-button" data-story="video2">VIEW PREMIERE NOTES →</button></div></article>
+    <article class="story-card"><div class="story-art" aria-hidden="true">04</div><div class="story-copy"><span class="story-meta">ZINE / PHOTO NOTES</span><h3>Keep the evidence.</h3><p>Why documenting your sessions can be part of the fun, not just the highlight reel.</p><button class="read-button" data-story="photos">READ ARTICLE →</button></div></article>
+  </div>
+</section>
+<div class="story-modal" data-story-modal aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <button class="modal-close" type="button" data-modal-close aria-label="Close article">×</button>
+    <span class="story-meta" data-modal-meta>CHAOS ZINE</span>
+    <h2 id="modal-title" data-modal-title></h2>
+    <div class="modal-body" data-modal-body></div>
+  </div>
+</div>
+<script>
+(() => {
+  const stories = {
+    featured: {meta:'FEATURED STORY / BRAND NOTES',title:'Why we keep coming back.',body:[
+      'Ask a skater why they do it and the answer is rarely just one thing. Maybe it is the feeling of rolling through a quiet street before the day gets loud. Maybe it is finally landing something that has been living in your head for weeks. Maybe it is the people who show up even when the session is slow.',
+      'Skateboarding has a way of turning ordinary places into possibilities. A curb becomes a challenge. A familiar block becomes a route. A few friends and a board can turn an empty afternoon into a story worth remembering.',
+      'CHAOS is built around that feeling. We want to make gear that belongs in the mix and support the people who keep skateboarding creative, welcoming, and independent.',
+      'The point is not to make every session perfect. The point is to keep showing up, keep learning, and keep finding your own line.'
+    ]},
+    concrete:{meta:'FIELD NOTES / 4 MIN READ',title:'Concrete is a canvas.',body:[
+      'The best spot is not always the newest or the cleanest. Sometimes it is a low curb with chipped paint, a bank behind a building, or a stretch of sidewalk you have passed a hundred times without really seeing.',
+      'Skateboarding changes how you look at a place. You start noticing textures, angles, run-ups, and little transitions. The city becomes something you can interact with rather than simply move through.',
+      'Respect the spaces you skate. Be aware of pedestrians, property, and the people who share the neighborhood. Leave a spot better than you found it when you can, and remember that access depends on how we treat it.',
+      'Keep your eyes open. There is always another line hiding in plain sight.'
+    ]},
+    deck:{meta:'BUILD / 3 MIN READ',title:'What’s under your feet.',body:[
+      'A traditional skateboard deck is commonly built from seven thin layers of maple veneer bonded together and pressed into shape. The grain direction alternates between layers to help the deck resist stress in more than one direction.',
+      'The press forms the familiar profile: nose, tail, and concave. Those curves influence how the board feels underfoot and how it responds when you pop, turn, and land.',
+      'Construction details vary between manufacturers and models. Always check the product specifications for the exact wood, glue, pressing process, dimensions, and shape of a particular deck.',
+      'The goal is simple: a board that feels predictable, holds up to skating, and makes you want to roll back to the spot.'
+    ]},
+    community:{meta:'CREW / 5 MIN READ',title:'Make room for everyone.',body:[
+      'A good skate session is bigger than one person landing a trick. It is the friend who gives you a tip, the stranger who cheers a make, and the crew that waits while someone gets another try.',
+      'Skateboarding has its own language, but the best sessions make room for people who are still learning it. Share the spot, take turns, and help keep the energy positive.',
+      'Everyone starts somewhere. Remember what it felt like to learn your first ollie, drop in for the first time, or roll into a new park. A little encouragement can keep someone skating for years.',
+      'The culture stays strong when we build it together.'
+    ]},
+    video1:{meta:'VIDEO PREMIERE / SESSION TAPE',title:'After the lights come on.',body:[
+      'Premiere notes: a night-session edit concept built around downtown ledges, streetlights, and the last push before heading home.',
+      'This is a content placeholder for the CHAOS video team. Add the finished video embed or premiere link here when the edit is published.',
+      'Featured riders, filming credits, music credits, and release date should be added with the final video.'
+    ]},
+    video2:{meta:'VIDEO PREMIERE / RAW CUT',title:'One more try.',body:[
+      'Premiere notes: a raw-footage concept celebrating the makes, misses, close calls, and small victories that rarely make a polished highlight reel.',
+      'This is a content placeholder for the CHAOS video team. Replace this note with the final video embed, credits, and premiere details when the edit is ready.'
+    ]},
+    photos:{meta:'ZINE / PHOTO NOTES',title:'Keep the evidence.',body:[
+      'Photos and clips are more than proof that a trick happened. They are a way to remember the people who were there, the spot as it looked that day, and the little details that made the session yours.',
+      'You do not need a perfect camera or a perfect angle. Take a few frames, learn what works, and keep documenting the things that make you want to skate.',
+      'The archive becomes part of the story. Keep the rough cuts and the outtakes, not just the cleanest make.'
+    ]}
+  };
+  const modal = document.querySelector('[data-story-modal]');
+  const panel = modal?.querySelector('.modal-panel');
+  const title = modal?.querySelector('[data-modal-title]');
+  const meta = modal?.querySelector('[data-modal-meta]');
+  const body = modal?.querySelector('[data-modal-body]');
+  let previousFocus = null;
+  function close() {
+    if (!modal) return;
+    modal.classList.remove('is-open'); modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = ''; previousFocus?.focus();
+  }
+  document.querySelectorAll('[data-story]').forEach(button => button.addEventListener('click', () => {
+    const story = stories[button.dataset.story];
+    if (!story || !modal) return;
+    previousFocus = button;
+    meta.textContent = story.meta; title.textContent = story.title;
+    body.replaceChildren(...story.body.map(paragraph => {
+      const p = document.createElement('p'); p.textContent = paragraph; return p;
+    }));
+    modal.classList.add('is-open'); modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden'; panel.focus();
+  }));
+  modal?.querySelector('[data-modal-close]')?.addEventListener('click', close);
+  modal?.addEventListener('click', event => { if (event.target === modal) close(); });
+  document.addEventListener('keydown', event => {
+    if (!modal?.classList.contains('is-open')) return;
+    if (event.key === 'Escape') close();
+    if (event.key === 'Tab') {
+      const focusable = [...modal.querySelectorAll('button')];
+      if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); focusable.at(-1).focus(); }
+      else if (!event.shiftKey && document.activeElement === focusable.at(-1)) { event.preventDefault(); focusable[0].focus(); }
+    }
+  });
+})();
+</script>
+</main>
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div class="newsletter-copy"><div class="eyebrow">STAY IN THE LOOP</div><h2>DON'T MISS THE CHAOS.</h2><p>New decks, new drops, videos, and everything in between.</p></div>
+      <form class="newsletter-form" data-newsletter-form>
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" placeholder="YOUR EMAIL ADDRESS" required>
+        <button type="submit">SIGN UP →</button>
+        <p data-newsletter-message aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a href="index.html" class="wordmark">CHAOS<span>.</span></a><p>Independent skateboarding.<br>Built for the chaos.</p></div>
+      <div class="footer-column"><h4>EXPLORE</h4><a href="products.html">Products</a><a href="team.html">Team</a><a href="news.html">News</a><a href="about.html">About</a></div>
+      <div class="footer-column"><h4>CONTACT</h4><a href="mailto:info@chaosskateboards.com">Email Us</a><a href="about.html#inquiries">Wholesale Inquiries</a></div>
+      <div class="footer-column"><h4>FOLLOW</h4><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year></span> CHAOS SKATEBOARDS.</span><span>INDEPENDENT BY NATURE.</span></div>
+  </footer>
+  <div class="drawer-overlay" data-cart-overlay></div>
+  <aside class="cart-drawer" data-cart-drawer aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header"><h2>YOUR CART</h2><button type="button" data-cart-close aria-label="Close cart">×</button></div>
+    <div class="cart-items" data-cart-items></div>
+    <div class="cart-footer">
+      <div class="cart-subtotal"><span>SUBTOTAL</span><strong data-cart-subtotal>$0.00</strong></div>
+      <p class="cart-note">Shipping and taxes calculated at checkout.</p>
+      <button class="cart-checkout" data-cart-checkout type="button">CHECK OUT</button>
+      <p data-checkout-message aria-live="polite"></p>
+      <button class="cart-clear" data-cart-clear type="button">CLEAR CART</button>
+    </div>
+  </aside>
+  <script src="app.js"></script>
+  <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+</body>
+</html>

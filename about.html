@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn the CHAOS brand story, traditional 7-ply maple deck construction, and contact the team about wholesale.">
+  <title>About CHAOS — Independent Skateboarding</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><p>INDEPENDENT BY NATURE. BUILT TO SKATE.</p></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="wordmark" aria-label="CHAOS home">CHAOS<span>.</span></a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="index.html" class="nav-link">Home</a><a href="products.html" class="nav-link">Products</a><a href="team.html" class="nav-link">Team</a><a href="news.html" class="nav-link">News</a><a href="about.html" class="nav-link active" aria-current="page">About</a></nav>
+      <div class="header-actions">
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle color theme"><span data-theme-icon>◐</span> <span data-theme-label>Dark</span></button>
+        <button class="cart-trigger" data-cart-open type="button" aria-label="Open shopping cart">CART (<span data-cart-count>0</span>)</button>
+        <button class="mobile-menu-trigger" data-mobile-toggle type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" data-mobile-nav aria-label="Mobile navigation" hidden><a href="index.html" class="nav-link">Home</a><a href="products.html" class="nav-link">Products</a><a href="team.html" class="nav-link">Team</a><a href="news.html" class="nav-link">News</a><a href="about.html" class="nav-link active" aria-current="page">About</a></nav>
+  </header>
+  <main>
+<style>
+.about-hero{min-height:590px;display:grid;grid-template-columns:1.1fr .9fr;border-bottom:1px solid var(--border)}
+.about-hero-copy{padding:clamp(48px,8vw,110px) clamp(24px,6vw,90px);display:flex;flex-direction:column;justify-content:center}
+.about-hero h1{font:clamp(76px,12vw,160px)/.83 var(--font-display);text-transform:uppercase;letter-spacing:-.045em;margin:24px 0}
+.about-hero h1 span{color:var(--accent);display:block}
+.about-hero-copy p{max-width:540px;color:var(--muted);font-size:17px;line-height:1.8;margin-top:16px}
+.about-hero-art{min-height:480px;position:relative;overflow:hidden;background:#1a1a1a;display:flex;align-items:center;justify-content:center;padding:35px}
+.about-hero-art:before{content:'C';position:absolute;font:clamp(300px,45vw,650px)/1 var(--font-display);color:#292929;transform:rotate(-12deg)}
+.hero-stamp{position:relative;z-index:1;width:min(75%,380px);aspect-ratio:1;border:8px solid #e8e4dc;border-radius:50%;color:#e8e4dc;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:rotate(-12deg);outline:2px solid #e8e4dc;outline-offset:8px}
+.hero-stamp strong{font:clamp(65px,10vw,125px)/.9 var(--font-display)}
+.hero-stamp span{font:10px var(--font-mono);letter-spacing:.2em;margin-top:16px}
+.about-section{padding:clamp(65px,9vw,125px) 0;border-bottom:1px solid var(--border)}
+.about-container{width:min(1180px,calc(100% - 48px));margin:auto}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.story-copy p,.construction-intro{color:var(--muted);line-height:1.9;margin-bottom:20px;font-size:15px}
+.story-pullquote{border-left:4px solid var(--accent);padding:12px 0 12px 28px;margin-top:35px;font:clamp(30px,4vw,48px)/1.05 var(--font-display);text-transform:uppercase}
+.story-art{min-height:440px;background:#242424;color:#e8e4dc;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:30px}
+.story-art:before{content:'NO RULES';position:absolute;font:clamp(65px,10vw,130px)/.8 var(--font-display);text-align:center;transform:rotate(-15deg);opacity:.12}
+.story-art-label{position:relative;z-index:1;font:clamp(42px,6vw,75px)/.9 var(--font-display);text-align:center;transform:rotate(-8deg)}
+.story-art-label span{display:block;color:var(--accent)}
+.construction-intro{max-width:700px;margin-bottom:55px}
+.construction-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+.plywood-visual{min-height:440px;background:#202020;padding:50px 35px;display:flex;flex-direction:column;justify-content:center;gap:7px;overflow:hidden}
+.ply-layer{height:29px;border:1px solid #a87843;background:linear-gradient(90deg,#b77e48,#e0b77d 45%,#a66c3d);transform:skewY(-7deg);box-shadow:0 4px 0 #684328;position:relative}
+.ply-layer:nth-child(even){background:linear-gradient(90deg,#e0b77d,#b77e48 55%,#d5a66d);transform:skewY(7deg)}
+.ply-layer:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent 12px,rgba(70,40,20,.12) 13px,transparent 15px)}
+.ply-caption{color:#b8b8b8;font:10px var(--font-mono);letter-spacing:.12em;text-align:center;margin-top:25px}
+.construction-item{display:grid;grid-template-columns:65px 1fr;gap:20px;padding:25px 0;border-bottom:1px solid var(--border)}
+.construction-item:first-child{border-top:1px solid var(--border)}
+.construction-number{font:38px/1 var(--font-display);color:var(--accent)}
+.construction-item h3{font:25px var(--font-display);text-transform:uppercase;margin:0 0 8px}
+.construction-item p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);border-left:1px solid var(--border);margin-top:50px}
+.value-card{min-height:235px;padding:32px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.value-number{color:var(--accent);font:12px var(--font-mono)}
+.value-card h3{font:34px/1 var(--font-display);text-transform:uppercase;margin:30px 0 14px}
+.value-card p{color:var(--muted);font-size:14px;line-height:1.7}
+.inquiry-section{background:var(--surface)}
+.inquiry-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;align-items:start}
+.inquiry-copy p{color:var(--muted);line-height:1.8;margin:22px 0}
+.inquiry-contact{font:12px/2 var(--font-mono)}
+.inquiry-contact a{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.inquiry-form{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.form-field{display:flex;flex-direction:column;gap:9px}
+.form-field.full-width{grid-column:1/-1}
+.form-field label{font:11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.form-field input,.form-field select,.form-field textarea{width:100%;border:1px solid var(--border);border-radius:0;background:var(--bg);color:var(--text);padding:15px;font:14px var(--font-body);outline:none}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--accent)}
+.form-field textarea{min-height:145px;resize:vertical}
+.form-submit{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.inquiry-submit{background:var(--accent);color:#fff;border:0;padding:17px 28px;font:12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.form-disclaimer{color:var(--muted);font-size:11px;line-height:1.6;max-width:270px}
+@media(max-width:800px){.about-hero{grid-template-columns:1fr}.about-hero-art{min-height:360px}.story-grid,.construction-layout,.inquiry-grid{grid-template-columns:1fr;gap:40px}.values-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.about-container{width:calc(100% - 32px)}.about-hero-copy{padding:65px 24px}.about-hero-art{min-height:300px}.values-grid,.inquiry-form{grid-template-columns:1fr}.value-card{min-height:auto}.form-field.full-width,.form-submit{grid-column:auto}.plywood-visual{min-height:330px;padding:35px 20px}}
+</style>
+<section class="about-hero"><div class="about-hero-copy"><div class="eyebrow">WHO WE ARE / WHAT WE STAND FOR</div><h1>Made<br>for the<br><span>chaos.</span></h1><p>Skateboarding was never supposed to fit inside the lines. CHAOS exists for the people who skate their own way, make their own rules, and never wait for permission.</p></div><div class="about-hero-art" role="img" aria-label="CHAOS independent skateboarding brand graphic"><div class="hero-stamp"><strong>CHAOS</strong><span>INDEPENDENT SKATE CO.</span><span>NO RULES. JUST SKATE.</span></div></div></section>
+<section class="about-section"><div class="about-container"><div class="story-grid"><div class="story-copy"><div class="section-kicker">01 / THE STORY</div><h2 class="section-heading">Built from a love of skateboarding.</h2><p>CHAOS started with a simple idea: skateboarding should belong to the people who actually skate. Not trends. Not hype. Not whatever the industry says is next.</p><p>It's about the sessions that go longer than planned. The spot you find by accident. The trick that takes all afternoon. The friends who keep pushing each other when nobody else is watching.</p><p>We're an independent skateboarding brand built around that feeling. We believe good skateboarding comes from creativity, individuality, and a willingness to try something different.</p><p>CHAOS is for the street skater, the park regular, the weekend filmer, and everyone who still gets excited about rolling on four wheels.</p><div class="story-pullquote">Skateboarding doesn't need permission.</div></div><div class="story-art" role="img" aria-label="CHAOS independent skateboarding graphic"><div class="story-art-label">STAY<br><span>UNRULY.</span>STAY<br>CREATIVE.</div></div></div></div></section>
+<section class="about-section"><div class="about-container"><div class="section-kicker">02 / BUILT TO TAKE A HIT</div><h2 class="section-heading">Seven plies.<br>One solid deck.</h2><p class="construction-intro">A skateboard deck needs to do more than look good. It needs to handle impact, hold its shape, and give you the response you expect when you put your feet on it. Our deck construction story is centered around the proven format of seven-ply maple. Confirm exact manufacturing specifications with your supplier before treating these details as product claims.</p><div class="construction-layout"><div class="plywood-visual" role="img" aria-label="Illustration of seven layers of skateboard deck maple veneer"><div class="ply-layer"></div><div class="ply-layer"></div><div class="ply-layer"></div><div class="ply-layer"></div><div class="ply-layer"></div><div class="ply-layer"></div><div class="ply-layer"></div><div class="ply-caption">7 LAYERS / MAPLE VENEER / PRESSED CONSTRUCTION</div></div><div>
+<article class="construction-item"><div class="construction-number">01</div><div><h3>Seven-ply maple</h3><p>Seven individual layers of maple veneer form the foundation of a traditional deck. Layered construction helps create a strong, responsive board.</p></div></article>
+<article class="construction-item"><div class="construction-number">02</div><div><h3>Cross-grain layers</h3><p>Alternating veneer grain directions help distribute stress throughout the board and contribute to overall strength and stability.</p></div></article>
+<article class="construction-item"><div class="construction-number">03</div><div><h3>Pressed into shape</h3><p>The veneers are bonded and pressed into a shaped deck profile. The resulting concave, nose, and tail curves help define the board's feel.</p></div></article>
+<article class="construction-item"><div class="construction-number">04</div><div><h3>Made to skate</h3><p>The finished deck is designed for the everyday demands of skateboarding: pushing, popping, landing, and getting back up for another try.</p></div></article>
+</div></div></div></section>
+<section class="about-section"><div class="about-container"><div class="section-kicker">03 / THE CHAOS CODE</div><h2 class="section-heading">No shortcuts.<br>No fake rules.</h2><div class="values-grid">
+<article class="value-card"><div class="value-number">01 — INDEPENDENT</div><h3>Do your own thing.</h3><p>Skateboarding has always been about individuality. We support creativity, personal style, and doing things your own way.</p></article>
+<article class="value-card"><div class="value-number">02 — AUTHENTIC</div><h3>Keep it real.</h3><p>No manufactured personalities. No pretending. Just people who love skateboarding and want to keep pushing it forward.</p></article>
+<article class="value-card"><div class="value-number">03 — COMMUNITY</div><h3>Skate together.</h3><p>The best part of skating is the people you meet along the way. Every session is better when everyone gets involved.</p></article>
+</div></div></section>
+<section class="about-section inquiry-section" id="inquiries"><div class="about-container"><div class="inquiry-grid"><div class="inquiry-copy"><div class="section-kicker">04 / LET'S WORK TOGETHER</div><h2 class="section-heading">Want CHAOS<br>in your shop?</h2><p>Are you an independent skate shop, retailer, distributor, or someone interested in working with CHAOS? We'd like to hear from you.</p><p>Send us a little information about your shop and what you're looking for. We'll get back to you about wholesale availability, product details, and potential partnerships.</p><div class="inquiry-contact">GENERAL INQUIRIES<br><a href="mailto:info@chaosskateboards.com">INFO@CHAOSSKATEBOARDS.COM</a></div></div>
+<form class="inquiry-form" action="mailto:info@chaosskateboards.com" method="post" enctype="text/plain">
+<div class="form-field"><label for="inquiry-name">Your name *</label><input type="text" id="inquiry-name" name="Name" placeholder="Full name" autocomplete="name" required></div>
+<div class="form-field"><label for="inquiry-email">Email address *</label><input type="email" id="inquiry-email" name="Email" placeholder="you@example.com" autocomplete="email" required></div>
+<div class="form-field"><label for="inquiry-shop">Shop / Company</label><input type="text" id="inquiry-shop" name="Shop or Company" placeholder="Your shop name" autocomplete="organization"></div>
+<div class="form-field"><label for="inquiry-location">Location</label><input type="text" id="inquiry-location" name="Location" placeholder="City, State" autocomplete="address-level2"></div>
+<div class="form-field full-width"><label for="inquiry-type">What are you interested in? *</label><select id="inquiry-type" name="Inquiry Type" required><option value="" disabled selected>Select an inquiry type</option><option>Wholesale account</option><option>Retail partnership</option><option>Product information</option><option>Distribution</option><option>General inquiry</option></select></div>
+<div class="form-field full-width"><label for="inquiry-message">Tell us more *</label><textarea id="inquiry-message" name="Message" placeholder="Tell us about your shop, what products you're interested in, and how we can work together..." required></textarea></div>
+<div class="form-submit"><button class="inquiry-submit" type="submit">Send inquiry →</button><p class="form-disclaimer">This form opens your default email application with your inquiry details. Connect a form service or backend for automatic submissions.</p></div>
+</form></div></div></section>
+</main>
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div class="newsletter-copy"><div class="eyebrow">STAY IN THE LOOP</div><h2>DON'T MISS THE CHAOS.</h2><p>New decks, new drops, videos, and everything in between.</p></div>
+      <form class="newsletter-form" data-newsletter-form>
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" placeholder="YOUR EMAIL ADDRESS" required>
+        <button type="submit">SIGN UP →</button>
+        <p data-newsletter-message aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a href="index.html" class="wordmark">CHAOS<span>.</span></a><p>Independent skateboarding.<br>Built for the chaos.</p></div>
+      <div class="footer-column"><h4>EXPLORE</h4><a href="products.html">Products</a><a href="team.html">Team</a><a href="news.html">News</a><a href="about.html">About</a></div>
+      <div class="footer-column"><h4>CONTACT</h4><a href="mailto:info@chaosskateboards.com">Email Us</a><a href="about.html#inquiries">Wholesale Inquiries</a></div>
+      <div class="footer-column"><h4>FOLLOW</h4><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year></span> CHAOS SKATEBOARDS.</span><span>INDEPENDENT BY NATURE.</span></div>
+  </footer>
+  <div class="drawer-overlay" data-cart-overlay></div>
+  <aside class="cart-drawer" data-cart-drawer aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header"><h2>YOUR CART</h2><button type="button" data-cart-close aria-label="Close cart">×</button></div>
+    <div class="cart-items" data-cart-items></div>
+    <div class="cart-footer">
+      <div class="cart-subtotal"><span>SUBTOTAL</span><strong data-cart-subtotal>$0.00</strong></div>
+      <p class="cart-note">Shipping and taxes calculated at checkout.</p>
+      <button class="cart-checkout" data-cart-checkout type="button">CHECK OUT</button>
+      <p data-checkout-message aria-live="polite"></p>
+      <button class="cart-clear" data-cart-clear type="button">CLEAR CART</button>
+    </div>
+  </aside>
+  <script src="app.js"></script>
+  <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+</body>
+</html>
