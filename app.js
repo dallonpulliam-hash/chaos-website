@@ -1,4 +1,4 @@
-/* CHAOS shared interactions: theme, mobile nav, cart, newsletter */
+/* MORBID shared interactions: theme, mobile nav, cart, newsletter */
 (() => {
   'use strict';
   const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -9,7 +9,7 @@
   };
 
   // Theme: explicit saved preference wins; otherwise use the system setting.
-  const savedTheme = storage.get('chaos-theme', null);
+  const savedTheme = storage.get('morbid-theme', null);
   const initialTheme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   document.documentElement.dataset.theme = initialTheme;
   const themeToggle = $('[data-theme-toggle]');
@@ -24,7 +24,7 @@
   themeToggle?.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
     document.documentElement.dataset.theme = next;
-    storage.set('chaos-theme', next);
+    storage.set('morbid-theme', next);
     syncThemeLabel();
   });
 
@@ -38,7 +38,7 @@
   });
 
   // Demo cart persists locally. Product buttons use data-add-to-cart, data-product-name, data-price.
-  let cart = storage.get('chaos-cart', []);
+  let cart = storage.get('morbid-cart', []);
   const drawer = $('[data-cart-drawer]');
   const overlay = $('[data-cart-overlay]');
   const countNodes = $$('[data-cart-count]');
@@ -73,7 +73,7 @@
         </div>`).join('');
     }
     if (subtotalNode) subtotalNode.textContent = money(cart.reduce((sum, item) => sum + item.price * item.qty, 0));
-    storage.set('chaos-cart', cart);
+    storage.set('morbid-cart', cart);
   }
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -92,7 +92,7 @@
   document.addEventListener('click', event => {
     const add = event.target.closest('[data-add-to-cart]');
     if (add) {
-      const name = add.dataset.productName || 'CHAOS product';
+      const name = add.dataset.productName || 'MORBID product';
       const price = Number(add.dataset.price);
       if (Number.isFinite(price) && price >= 0) addToCart(name, price);
     }
