@@ -57,6 +57,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .mobile-nav { padding:12px 24px 22px; border-top:1px solid var(--border); background:var(--bg); }
 .mobile-nav .nav-link { display:block; padding:13px 0; }
 .page-shell { max-width:1440px; margin:auto; padding:0 34px; }
+.not-found-hero { min-height:min(760px,calc(100vh - var(--header-height) - 29px)); display:grid; place-items:center; position:relative; overflow:hidden; padding:80px 24px; border-bottom:1px solid var(--border); text-align:center; }
+.not-found-hero:before { content:""; position:absolute; inset:24px; border:1px solid color-mix(in srgb,var(--border) 55%,transparent); pointer-events:none; }
+.not-found-content { position:relative; width:min(820px,100%); }
+.not-found-content>.eyebrow { margin-bottom:22px; }
+.not-found-code { margin:0; color:var(--text); font:clamp(170px,35vw,420px)/.72 var(--font-display); text-shadow:4px 0 color-mix(in srgb,var(--accent) 62%,transparent),-2px 0 color-mix(in srgb,var(--accent) 28%,transparent); }
+.not-found-content h2 { margin:30px 0 14px; color:var(--accent); font:clamp(16px,2.4vw,24px)/1.4 var(--font-mono); letter-spacing:.08em; }
+.not-found-content>p:not(.eyebrow) { max-width:650px; margin:0 auto; color:var(--muted); font-size:14px; line-height:1.9; }
+.not-found-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:32px; }
 .eyebrow { font:10px var(--font-mono); color:var(--accent); letter-spacing:.16em; text-transform:uppercase; }
 .page-intro { padding:76px 0 55px; border-bottom:1px solid var(--border); }
 .page-intro h1 { margin:18px 0 15px; font:clamp(65px,11vw,145px)/.88 var(--font-display); letter-spacing:-.025em; text-transform:uppercase; }
@@ -122,6 +130,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .wordmark { font-size:38px; }
   .header-actions { gap:13px; }
   .page-shell { padding:0 18px; }
+  .not-found-hero { min-height:calc(100vh - var(--header-height) - 29px); padding:65px 20px; }
+  .not-found-hero:before { inset:12px; }
   .page-intro { padding:58px 0 40px; }
   .newsletter { padding:35px 18px; }
   .newsletter-inner { align-items:flex-start; flex-direction:column; }

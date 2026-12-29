@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="This spot doesn't exist. Head back to the streets with MORBID Skateboards.">
+  <title>404 — Dead End | MORBID Skateboards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><p>INDEPENDENT BY NATURE. BUILT TO SKATE.</p></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="wordmark" aria-label="MORBID home">MORBID<span>.</span></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a><a href="products.html" class="nav-link">Products</a><a href="team.html" class="nav-link">Team</a><a href="news.html" class="nav-link">News</a><a href="about.html" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle color theme"><span data-theme-icon>◐</span> <span data-theme-label>Dark</span></button>
+        <button class="cart-trigger" data-cart-open type="button" aria-label="Open shopping cart" aria-controls="cart-drawer" aria-expanded="false">CART <span class="cart-badge" data-cart-count aria-live="polite">0</span></button>
+        <button class="mobile-menu-trigger" data-mobile-toggle type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" data-mobile-nav aria-label="Mobile navigation" hidden>
+      <a href="index.html" class="nav-link">Home</a><a href="products.html" class="nav-link">Products</a><a href="team.html" class="nav-link">Team</a><a href="news.html" class="nav-link">News</a><a href="about.html" class="nav-link">About</a>
+    </nav>
+  </header>
+  <main class="not-found-page">
+    <section class="not-found-hero">
+      <div class="not-found-content">
+        <p class="eyebrow">OFF THE MAP / NO SIGNAL</p>
+        <h1 class="not-found-code">404</h1>
+        <h2>YOU BAILED. DEAD END.</h2>
+        <p>This spot doesn't exist or got torn down. Grab a fresh deck or head back to the streets.</p>
+        <div class="not-found-actions">
+          <a class="btn" href="index.html">BACK TO HOME</a>
+          <a class="btn btn-outline" href="products.html">SHOP DECKS &amp; SHIRTS</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a href="index.html" class="wordmark">MORBID<span>.</span></a><p>Independent skateboarding.<br>Built for the morbid.</p></div>
+      <div class="footer-column"><h4>EXPLORE</h4><a href="products.html">Products</a><a href="team.html">Team</a><a href="news.html">News</a><a href="about.html">About</a></div>
+      <div class="footer-column"><h4>CONTACT</h4><a href="mailto:info@morbidskateboards.com">Email Us</a><a href="about.html#inquiries">Wholesale Inquiries</a></div>
+      <div class="footer-column"><h4>FOLLOW</h4><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year></span> MORBID SKATEBOARDS.</span><span>INDEPENDENT BY NATURE.</span></div>
+  </footer>
+  <div class="drawer-overlay" data-cart-overlay></div>
+  <aside class="cart-drawer" id="cart-drawer" data-cart-drawer role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header"><h2>YOUR CART</h2><button type="button" data-cart-close aria-label="Close cart">×</button></div>
+    <div class="cart-items" data-cart-items></div>
+    <div class="cart-footer">
+      <div class="cart-subtotal"><span>SUBTOTAL</span><strong data-cart-subtotal>$0.00</strong></div>
+      <p class="cart-note">Shipping and taxes calculated at checkout.</p>
+      <button class="cart-checkout" data-cart-checkout type="button">CHECK OUT</button>
+      <p data-checkout-message aria-live="polite"></p>
+      <button class="cart-clear" data-cart-clear type="button">CLEAR CART</button>
+    </div>
+  </aside>
+  <script src="app.js"></script>
+  <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+</body>
+</html>
