@@ -18,7 +18,7 @@
       <nav class="desktop-nav" aria-label="Main navigation"><a href="index.html" class="nav-link">Home</a><a href="products.html" class="nav-link active" aria-current="page">Products</a><a href="team.html" class="nav-link">Team</a><a href="news.html" class="nav-link">News</a><a href="about.html" class="nav-link">About</a></nav>
       <div class="header-actions">
         <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle color theme"><span data-theme-icon>◐</span> <span data-theme-label>Dark</span></button>
-        <button class="cart-trigger" data-cart-open type="button" aria-label="Open shopping cart">CART (<span data-cart-count>0</span>)</button>
+        <button class="cart-trigger" data-cart-open type="button" aria-label="Open shopping cart" aria-controls="cart-drawer" aria-expanded="false">CART <span class="cart-badge" data-cart-count aria-live="polite">0</span></button>
         <button class="mobile-menu-trigger" data-mobile-toggle type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
@@ -27,17 +27,25 @@
   <main>
 <style>
 .product-toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--border);font:10px var(--font-mono);color:var(--muted);text-transform:uppercase}
+.catalog-filters{display:flex;gap:8px;padding:20px 0 0}
+.filter-button{border:1px solid var(--border);border-radius:0;background:transparent;color:var(--text);padding:10px 16px;font:10px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.filter-button:hover,.filter-button.is-active{background:var(--accent);border-color:var(--accent);color:#fff}
 .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:30px 0 90px}
 .product-card{border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column}
+.product-card[hidden]{display:none}
 .product-art{height:310px;background:var(--surface-2);display:grid;place-items:center;position:relative;overflow:hidden}
 .deck-shape{width:105px;height:255px;border-radius:48% 48% 43% 43%;border:7px solid #b47c48;background:repeating-linear-gradient(90deg,#d7a873 0 12px,#b77d49 13px 20px);transform:rotate(18deg);outline:1px solid var(--border);position:relative}
 .deck-shape:after{content:attr(data-mark);position:absolute;inset:0;display:grid;place-items:center;font:43px var(--font-display);color:#29221b;writing-mode:vertical-rl}
+.shirt-shape{width:190px;height:220px;background:var(--text);clip-path:polygon(25% 0,39% 0,50% 10%,61% 0,75% 0,100% 20%,82% 38%,72% 29%,72% 100%,28% 100%,28% 29%,18% 38%,0 20%);display:grid;place-items:center;position:relative}
+.shirt-shape:after{content:"MORBID";font:34px var(--font-display);color:var(--accent);letter-spacing:.04em}
 .product-art.alt .deck-shape{background:repeating-linear-gradient(90deg,#d8d0c2 0 12px,#9f9584 13px 20px);transform:rotate(-18deg)}
 .product-art.red .deck-shape{background:repeating-linear-gradient(90deg,#bd342d 0 12px,#77231f 13px 20px);border-color:#d49a64}
 .product-info{padding:20px;display:flex;flex-direction:column;flex:1}
 .product-meta{font:10px var(--font-mono);color:var(--accent);letter-spacing:.1em}
 .product-info h2{font:30px/.95 var(--font-display);text-transform:uppercase;margin:12px 0 8px}
 .product-info p{font-size:12px;color:var(--muted);line-height:1.7;flex:1}
+.product-variant{display:flex;align-items:center;gap:12px;margin-top:12px;font:10px var(--font-mono);color:var(--muted);text-transform:uppercase}
+.product-variant select{min-width:105px;border:1px solid var(--border);border-radius:0;background:var(--bg);color:var(--text);padding:9px 10px;font:10px var(--font-mono)}
 .product-buy{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}
 .product-price{font:14px var(--font-mono)}
 .product-buy button{border:1px solid var(--accent);background:var(--accent);color:#fff;padding:12px 14px;font:10px var(--font-mono);cursor:pointer}
@@ -47,13 +55,18 @@
 </style>
 <section class="page-shell"><div class="page-intro"><div class="eyebrow">THE MORBID SUPPLY / HARDWARE FOR AFTER DARK</div><h1>Decks & goods.</h1><p>Built for rough ground, late pushes, and the long way home. Pick your weapon from the MORBID underground collection.</p></div>
 <div class="product-toolbar"><span>01 — 06 / THE DECK WALL</span><span>FIELD ISSUE · PRICES IN USD</span></div>
+<div class="catalog-filters" role="group" aria-label="Filter products">
+  <button class="filter-button is-active" type="button" data-category-filter="all" aria-pressed="true">All</button>
+  <button class="filter-button" type="button" data-category-filter="decks" aria-pressed="false">Decks</button>
+  <button class="filter-button" type="button" data-category-filter="shirts" aria-pressed="false">Shirts</button>
+</div>
 <div class="product-grid">
-  <article class="product-card"><div class="product-art"><div class="deck-shape" data-mark="MORBID"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.25"</span><h2>Blackout Deck</h2><p>A street-ready shape for scuffed ledges, rough landings, and long sessions after dark.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Blackout Deck — 8.25" data-price="59">ADD TO THE HAUL +</button></div></div></article>
-  <article class="product-card"><div class="product-art alt"><div class="deck-shape" data-mark="DEAD LETTER"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.0"</span><h2>Dead Letter Deck</h2><p>An 8.0 for tight lines, quick flicks, and whatever waits beyond the streetlight.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Dead Letter Deck — 8.0" data-price="59">ADD TO THE HAUL +</button></div></div></article>
-  <article class="product-card"><div class="product-art red"><div class="deck-shape" data-mark="GRAVE SHIFT"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.5"</span><h2>Grave Shift Deck</h2><p>An 8.5 platform for wide turns and heavy lines when the spot calls for more room.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Grave Shift Deck — 8.5" data-price="59">ADD TO THE HAUL +</button></div></div></article>
-  <article class="product-card"><div class="product-art alt"><div class="deck-shape" data-mark="DEAD SIGNAL"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.25"</span><h2>Dead Signal Deck</h2><p>A familiar 7-ply setup dressed for the hours when the streets go quiet.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Dead Signal Deck — 8.25" data-price="59">ADD TO THE HAUL +</button></div></div></article>
-  <article class="product-card"><div class="product-art red"><div class="deck-shape" data-mark="LAST RITES"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.25"</span><h2>Last Rites Deck</h2><p>For the final push before sunrise: familiar maple construction, no quiet graphics.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Last Rites Deck — 8.25" data-price="59">ADD TO THE HAUL +</button></div></div></article>
-  <article class="product-card"><div class="product-art"><div class="deck-shape" data-mark="NIGHT WATCH"></div></div><div class="product-info"><span class="product-meta">APPAREL / ONE SIZE FITS MOST</span><h2>Night Watch Beanie</h2><p>A low-key layer for cold starts, late finishes, and the walk back from the spot.</p><div class="product-buy"><span class="product-price">$24.00</span><button data-add-to-cart data-product-name="Night Watch Beanie" data-price="24">ADD TO THE HAUL +</button></div></div></article>
+  <article class="product-card" data-product-card data-category="decks" data-variant-type="Width"><div class="product-art"><div class="deck-shape" data-mark="MORBID"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / DECK WIDTH</span><h2>Blackout Deck</h2><p>A street-ready shape for scuffed ledges, rough landings, and long sessions after dark.</p><div class="product-variant"><label for="width-blackout">Width</label><select id="width-blackout" data-product-option aria-label="Blackout Deck width"><option>8.0"</option><option selected>8.25"</option><option>8.5"</option></select></div><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Blackout Deck" data-price="59">ADD TO THE HAUL +</button></div></div></article>
+  <article class="product-card" data-product-card data-category="decks" data-variant-type="Width"><div class="product-art alt"><div class="deck-shape" data-mark="DEAD LETTER"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / DECK WIDTH</span><h2>Dead Letter Deck</h2><p>An 8.0 for tight lines, quick flicks, and whatever waits beyond the streetlight.</p><div class="product-variant"><label for="width-dead-letter">Width</label><select id="width-dead-letter" data-product-option aria-label="Dead Letter Deck width"><option selected>8.0"</option><option>8.25"</option><option>8.5"</option></select></div><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Dead Letter Deck" data-price="59">ADD TO THE HAUL +</button></div></div></article>
+  <article class="product-card" data-product-card data-category="decks" data-variant-type="Width"><div class="product-art red"><div class="deck-shape" data-mark="GRAVE SHIFT"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / DECK WIDTH</span><h2>Grave Shift Deck</h2><p>A broad platform for wide turns and heavy lines when the spot calls for more room.</p><div class="product-variant"><label for="width-grave-shift">Width</label><select id="width-grave-shift" data-product-option aria-label="Grave Shift Deck width"><option>8.0"</option><option>8.25"</option><option selected>8.5"</option></select></div><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Grave Shift Deck" data-price="59">ADD TO THE HAUL +</button></div></div></article>
+  <article class="product-card" data-product-card data-category="decks" data-variant-type="Width"><div class="product-art alt"><div class="deck-shape" data-mark="DEAD SIGNAL"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / DECK WIDTH</span><h2>Dead Signal Deck</h2><p>A familiar 7-ply setup dressed for the hours when the streets go quiet.</p><div class="product-variant"><label for="width-dead-signal">Width</label><select id="width-dead-signal" data-product-option aria-label="Dead Signal Deck width"><option>8.0"</option><option selected>8.25"</option><option>8.5"</option></select></div><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Dead Signal Deck" data-price="59">ADD TO THE HAUL +</button></div></div></article>
+  <article class="product-card" data-product-card data-category="decks" data-variant-type="Width"><div class="product-art red"><div class="deck-shape" data-mark="LAST RITES"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / DECK WIDTH</span><h2>Last Rites Deck</h2><p>For the final push before sunrise: familiar maple construction, no quiet graphics.</p><div class="product-variant"><label for="width-last-rites">Width</label><select id="width-last-rites" data-product-option aria-label="Last Rites Deck width"><option>8.0"</option><option selected>8.25"</option><option>8.5"</option></select></div><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Last Rites Deck" data-price="59">ADD TO THE HAUL +</button></div></div></article>
+  <article class="product-card" data-product-card data-category="shirts" data-variant-type="Size"><div class="product-art"><div class="shirt-shape"></div></div><div class="product-info"><span class="product-meta">MORBID WORKWEAR / SHIRT</span><h2>Night Watch Shirt</h2><p>A stripped-back layer for cold starts, late finishes, and the walk back from the spot.</p><div class="product-variant"><label for="size-night-watch">Size</label><select id="size-night-watch" data-product-option aria-label="Night Watch Shirt size"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select></div><div class="product-buy"><span class="product-price">$32.00</span><button data-add-to-cart data-product-name="Night Watch Shirt" data-price="32">ADD TO THE HAUL +</button></div></div></article>
 </div></section>
 </main>
   <section class="newsletter">
@@ -77,7 +90,7 @@
     <div class="footer-bottom"><span>© <span data-year></span> MORBID SKATEBOARDS.</span><span>INDEPENDENT BY NATURE.</span></div>
   </footer>
   <div class="drawer-overlay" data-cart-overlay></div>
-  <aside class="cart-drawer" data-cart-drawer aria-label="Shopping cart" aria-hidden="true">
+  <aside class="cart-drawer" id="cart-drawer" data-cart-drawer role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
     <div class="cart-header"><h2>YOUR CART</h2><button type="button" data-cart-close aria-label="Close cart">×</button></div>
     <div class="cart-items" data-cart-items></div>
     <div class="cart-footer">

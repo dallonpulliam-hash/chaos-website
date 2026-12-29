@@ -37,8 +37,21 @@
     if (mobileNav) mobileNav.hidden = expanded;
   });
 
-  // Demo cart persists locally. Product buttons use data-add-to-cart, data-product-name, data-price.
-  let cart = storage.get('morbid-cart', []);
+  // Demo cart persists locally with one line per selected product variant.
+  const savedCart = storage.get('morbid-cart', []);
+  let cart = Array.isArray(savedCart) ? savedCart.map(item => {
+    if (!item || typeof item.name !== 'string') return null;
+    const price = Number(item.price);
+    const qty = Number(item.qty);
+    if (!Number.isFinite(price) || price < 0 || !Number.isInteger(qty) || qty < 1) return null;
+    return {
+      name: item.name,
+      price,
+      qty,
+      variantType: typeof item.variantType === 'string' ? item.variantType : '',
+      variant: typeof item.variant === 'string' ? item.variant : ''
+    };
+  }).filter(Boolean) : [];
   const drawer = $('[data-cart-drawer]');
   const overlay = $('[data-cart-overlay]');
   const countNodes = $$('[data-cart-count]');
@@ -47,28 +60,56 @@
   const cartItems = $('[data-cart-items]');
   const subtotalNode = $('[data-cart-subtotal]');
   const money = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
+  let lastCartFocus = null;
+  const filterButtons = $$('[data-category-filter]');
+  const productCards = $$('[data-product-card]');
+  filterButtons.forEach(button => button.addEventListener('click', () => {
+    const category = button.dataset.categoryFilter;
+    filterButtons.forEach(filterButton => {
+      const selected = filterButton === button;
+      filterButton.classList.toggle('is-active', selected);
+      filterButton.setAttribute('aria-pressed', String(selected));
+    });
+    productCards.forEach(card => {
+      card.hidden = category !== 'all' && card.dataset.category !== category;
+    });
+  }));
+
   function openCart() {
     if (!drawer || !overlay) return;
+    if (!drawer.classList.contains('is-open')) lastCartFocus = document.activeElement;
     drawer.classList.add('is-open'); overlay.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+    openButtons.forEach(button => button.setAttribute('aria-expanded', 'true'));
     closeButtons[0]?.focus();
   }
   function closeCart() {
     drawer?.classList.remove('is-open'); overlay?.classList.remove('is-open');
+    openButtons.forEach(button => button.setAttribute('aria-expanded', 'false'));
+    lastCartFocus?.focus();
+    lastCartFocus = null;
     drawer?.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
   }
   function renderCart() {
     const count = cart.reduce((sum, item) => sum + item.qty, 0);
-    countNodes.forEach(node => node.textContent = count);
+    countNodes.forEach(node => {
+      node.textContent = count;
+      node.setAttribute('aria-label', `${count} item${count === 1 ? '' : 's'}`);
+    });
     if (cartItems) {
       if (!cart.length) cartItems.innerHTML = '<p class="cart-empty">Your cart is empty. The night is still young.</p>';
       else cartItems.innerHTML = cart.map((item, index) => `
         <div class="cart-item">
-          <div><strong>${escapeHTML(item.name)}</strong><small>${money(item.price)} each</small></div>
+          <div class="cart-item-copy">
+            <strong>${escapeHTML(item.name)}</strong>
+            ${item.variant ? `<small class="cart-item-variant">${escapeHTML(item.variantType)}: ${escapeHTML(item.variant)}</small>` : ''}
+            <small>${money(item.price)} each</small>
+          </div>
           <div class="cart-item-controls">
             <button type="button" data-qty="${index}" data-change="-1" aria-label="Decrease quantity">−</button>
-            <span>${item.qty}</span>
+            <span aria-label="Quantity">${item.qty}</span>
             <button type="button" data-qty="${index}" data-change="1" aria-label="Increase quantity">+</button>
+            <button type="button" class="cart-item-remove" data-remove="${index}" aria-label="Remove item">REMOVE</button>
           </div>
         </div>`).join('');
     }
@@ -78,31 +119,66 @@
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   }
-  function addToCart(name, price) {
-    const existing = cart.find(item => item.name === name);
+  function addToCart(name, price, variantType, variant) {
+    const existing = cart.find(item => item.name === name && item.variantType === variantType && item.variant === variant);
     if (existing) existing.qty += 1;
-    else cart.push({ name, price, qty: 1 });
+    else cart.push({ name, price, qty: 1, variantType, variant });
     renderCart();
     openCart();
   }
   openButtons.forEach(button => button.addEventListener('click', openCart));
   closeButtons.forEach(button => button.addEventListener('click', closeCart));
   overlay?.addEventListener('click', closeCart);
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCart(); });
+  document.addEventListener('keydown', event => {
+    if (!drawer?.classList.contains('is-open')) return;
+    if (event.key === 'Escape') {
+      closeCart();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = $$('button:not([disabled]), select:not([disabled]), a[href], input:not([disabled])', drawer);
+    if (!focusable.length) {
+      event.preventDefault();
+      drawer.focus();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
   document.addEventListener('click', event => {
     const add = event.target.closest('[data-add-to-cart]');
     if (add) {
       const name = add.dataset.productName || 'MORBID underground gear';
       const price = Number(add.dataset.price);
-      if (Number.isFinite(price) && price >= 0) addToCart(name, price);
+      const card = add.closest('[data-product-card]');
+      const option = card?.querySelector('[data-product-option]');
+      const variantType = card?.dataset.variantType || '';
+      const variant = option?.value || '';
+      if (Number.isFinite(price) && price >= 0) addToCart(name, price, variantType, variant);
     }
     const qtyButton = event.target.closest('[data-qty]');
     if (qtyButton) {
       const index = Number(qtyButton.dataset.qty);
       const item = cart[index];
-      if (!item) return;
-      item.qty += Number(qtyButton.dataset.change);
+      const change = Number(qtyButton.dataset.change);
+      if (!item || ![-1, 1].includes(change)) return;
+      item.qty += change;
       if (item.qty <= 0) cart.splice(index, 1);
+      renderCart();
+      return;
+    }
+    const removeButton = event.target.closest('[data-remove]');
+    if (removeButton) {
+      const index = Number(removeButton.dataset.remove);
+      if (!Number.isInteger(index) || !cart[index]) return;
+      cart.splice(index, 1);
       renderCart();
     }
   });
