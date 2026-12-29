@@ -55,47 +55,72 @@
     <nav class="mobile-nav" data-mobile-nav aria-label="Mobile navigation" hidden><a href="index.html" class="nav-link">Home</a><a href="products.html" class="nav-link">Products</a><a href="team.html" class="nav-link active" aria-current="page">Team</a><a href="news.html" class="nav-link">News</a><a href="about.html" class="nav-link">About</a></nav>
   </header>
   <main>
-<style>
-.team-intro-note{font:10px var(--font-mono);color:var(--muted);padding:18px 0;border-bottom:1px solid var(--border)}
-.roster-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;padding:35px 0 85px}
-.rider-card{border:1px solid var(--border);background:var(--surface)}
-.rider-photo{height:290px;background:var(--surface-2);display:grid;place-items:center;position:relative;overflow:hidden}
-.rider-photo:before{content:attr(data-initial);font:clamp(130px,18vw,220px)/1 var(--font-display);color:var(--border);transform:rotate(-10deg)}
-.rider-photo:after{content:'MORBID RIDER';position:absolute;bottom:15px;left:17px;font:9px var(--font-mono);letter-spacing:.15em;color:#d6d0c5}
-.rider-card:nth-child(2n) .rider-photo{background:var(--surface)}
-.rider-card:nth-child(3n) .rider-photo{background:var(--surface-2)}
-.rider-info{padding:20px}
-.rider-info h2{font:34px/.9 var(--font-display);text-transform:uppercase;margin:0 0 15px}
-.rider-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--border);padding-top:14px}
-.rider-facts span{display:block;font:9px var(--font-mono);color:var(--muted);text-transform:uppercase;margin-bottom:5px}
-.rider-facts strong{font-size:12px;font-weight:600}
-.signature-link{display:inline-block;margin-top:18px;color:var(--text);font:10px var(--font-mono);text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
-.clip-section{padding:70px 0 90px;border-top:1px solid var(--border)}
-.clip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:30px}
-.clip-card{background:var(--surface);border:1px solid var(--border)}
-.clip-thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#34332f,#171716);display:grid;place-items:center;color:var(--accent);font:58px var(--font-display)}
-.clip-copy{padding:18px}
-.clip-copy small{font:9px var(--font-mono);color:var(--accent)}
-.clip-copy h3{font:26px/.95 var(--font-display);text-transform:uppercase;margin:10px 0}
-.clip-copy p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}
-@media(max-width:850px){.roster-grid,.clip-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.roster-grid,.clip-grid{grid-template-columns:1fr}.rider-photo{height:260px}}
-</style>
 <section class="page-shell"><div class="page-intro"><div class="eyebrow">THE PEOPLE BEHIND THE PUSH</div><h1>The roster.</h1><p>Different spots. Different styles. One shared love for skating. Meet the MORBID crew and check out a few clips from the session archive.</p></div>
-<p class="team-intro-note">ROSTER CONTENT IS SAMPLE BRAND PRESENTATION COPY — REPLACE RIDER PROFILES AND CLIPS WITH CONFIRMED TEAM INFORMATION BEFORE LAUNCH.</p>
+  <section class="featured-tape" aria-labelledby="latest-tape-heading">
+    <div class="tape-heading">
+      <div><div class="section-kicker">MORBID VIDEO DEPT. / TAPE 001</div><h2 class="section-heading" id="latest-tape-heading">LATEST TAPE<br>// STREET EDIT</h2></div>
+      <p>SHOT AFTER DARK<br>MINI DV / STREET ARCHIVE</p>
+    </div>
+    <div class="vhs-frame">
+      <video class="vhs-video" data-vhs-video controls preload="none" playsinline aria-label="Latest Morbid street edit" hidden></video>
+      <div class="vhs-poster" data-vhs-poster>
+        <div class="vhs-poster-art" aria-hidden="true"><span>M</span></div>
+        <div class="vhs-poster-copy"><strong>NO TAPE LOADED</strong><span>THE STREET EDIT IS STILL DEVELOPING.</span></div>
+        <span class="vhs-poster-stamp">MORBID VIDEO DEPT. / 001</span>
+      </div>
+      <span class="vhs-record"><span aria-hidden="true">●</span> REC</span>
+      <time class="vhs-timestamp" datetime="PT4M19.26S">SP // 00:04:19:26</time>
+    </div>
+  </section>
+  <svg class="rider-portrait-defs" aria-hidden="true" focusable="false">
+    <symbol id="rider-portrait" viewBox="0 0 300 290">
+      <path class="portrait-shirt" fill="#8A0303" d="M28 290c5-48 22-69 71-87l28-11h46l28 11c49 18 66 39 71 87z"/>
+      <path class="portrait-neck" fill="#77716D" d="M124 165h52v51h-52z"/>
+      <path class="portrait-face" fill="#D1CBC1" d="M101 94c0-35 20-61 50-61s50 26 50 61v38c0 36-22 62-50 62s-50-26-50-62z"/>
+      <path class="portrait-hair" fill="#181719" d="M99 112C89 59 111 25 151 23c47-2 69 34 50 91l-12-21c-16-3-28-13-39-27-12 17-28 25-49 30z"/>
+      <path class="portrait-detail" fill="none" stroke="#171719" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M118 119h16m32 0h16m-40 12-4 14h12m-18 17c10 7 22 7 32 0"/>
+    </symbol>
+  </svg>
 <div class="roster-grid">
-  <article class="rider-card"><div class="rider-photo" data-initial="JM" role="img" aria-label="Graphic placeholder for rider Jay Moreno"></div><div class="rider-info"><h2>Jay Moreno</h2><div class="rider-facts"><div><span>Stance</span><strong>Regular</strong></div><div><span>Hometown</span><strong>Tucson, AZ</strong></div></div><a class="signature-link" href="products.html">Signature deck — Core Morbid →</a></div></article>
-  <article class="rider-card"><div class="rider-photo" data-initial="AK" role="img" aria-label="Graphic placeholder for rider Alex Kim"></div><div class="rider-info"><h2>Alex Kim</h2><div class="rider-facts"><div><span>Stance</span><strong>Goofy</strong></div><div><span>Hometown</span><strong>Phoenix, AZ</strong></div></div><a class="signature-link" href="products.html">Signature deck — No Rules →</a></div></article>
-  <article class="rider-card"><div class="rider-photo" data-initial="MR" role="img" aria-label="Graphic placeholder for rider Maya Reyes"></div><div class="rider-info"><h2>Maya Reyes</h2><div class="rider-facts"><div><span>Stance</span><strong>Regular</strong></div><div><span>Hometown</span><strong>San Diego, CA</strong></div></div><a class="signature-link" href="products.html">Signature deck — Disorder →</a></div></article>
-  <article class="rider-card"><div class="rider-photo" data-initial="DT" role="img" aria-label="Graphic placeholder for rider Drew Taylor"></div><div class="rider-info"><h2>Drew Taylor</h2><div class="rider-facts"><div><span>Stance</span><strong>Goofy</strong></div><div><span>Hometown</span><strong>Denver, CO</strong></div></div><a class="signature-link" href="products.html">Signature deck — Static →</a></div></article>
-  <article class="rider-card"><div class="rider-photo" data-initial="SL" role="img" aria-label="Graphic placeholder for rider Sam Lee"></div><div class="rider-info"><h2>Sam Lee</h2><div class="rider-facts"><div><span>Stance</span><strong>Regular</strong></div><div><span>Hometown</span><strong>Portland, OR</strong></div></div><a class="signature-link" href="products.html">Signature deck — Afterhours →</a></div></article>
-  <article class="rider-card"><div class="rider-photo" data-initial="CR" role="img" aria-label="Graphic placeholder for rider Casey Rivers"></div><div class="rider-info"><h2>Casey Rivers</h2><div class="rider-facts"><div><span>Stance</span><strong>Goofy</strong></div><div><span>Hometown</span><strong>Austin, TX</strong></div></div><a class="signature-link" href="products.html">Signature deck — Core Morbid →</a></div></article>
+    <article class="rider-card" data-rider-id="jay"><div class="rider-photo" data-initial="JM" role="img" aria-label="Illustrated grayscale portrait placeholder for Jay Moreno"><svg class="rider-portrait-art" viewBox="0 0 300 290" aria-hidden="true"><use href="#rider-portrait"></use></svg></div><div class="rider-info"><h2>Jay Moreno</h2><div class="rider-facts"><div><span>Stance</span><strong>Regular</strong></div><div><span>Hometown</span><strong>Tucson, AZ</strong></div></div><button class="rider-setup-trigger" type="button" data-rider-open>VIEW SETUP // DOSSIER</button></div></article>
+    <article class="rider-card" data-rider-id="alex"><div class="rider-photo" data-initial="AK" role="img" aria-label="Illustrated grayscale portrait placeholder for Alex Kim"><svg class="rider-portrait-art" viewBox="0 0 300 290" aria-hidden="true"><use href="#rider-portrait"></use></svg></div><div class="rider-info"><h2>Alex Kim</h2><div class="rider-facts"><div><span>Stance</span><strong>Goofy</strong></div><div><span>Hometown</span><strong>Phoenix, AZ</strong></div></div><button class="rider-setup-trigger" type="button" data-rider-open>VIEW SETUP // DOSSIER</button></div></article>
+    <article class="rider-card" data-rider-id="maya"><div class="rider-photo" data-initial="MR" role="img" aria-label="Illustrated grayscale portrait placeholder for Maya Reyes"><svg class="rider-portrait-art" viewBox="0 0 300 290" aria-hidden="true"><use href="#rider-portrait"></use></svg></div><div class="rider-info"><h2>Maya Reyes</h2><div class="rider-facts"><div><span>Stance</span><strong>Regular</strong></div><div><span>Hometown</span><strong>San Diego, CA</strong></div></div><button class="rider-setup-trigger" type="button" data-rider-open>VIEW SETUP // DOSSIER</button></div></article>
+    <article class="rider-card" data-rider-id="drew"><div class="rider-photo" data-initial="DT" role="img" aria-label="Illustrated grayscale portrait placeholder for Drew Taylor"><svg class="rider-portrait-art" viewBox="0 0 300 290" aria-hidden="true"><use href="#rider-portrait"></use></svg></div><div class="rider-info"><h2>Drew Taylor</h2><div class="rider-facts"><div><span>Stance</span><strong>Goofy</strong></div><div><span>Hometown</span><strong>Denver, CO</strong></div></div><button class="rider-setup-trigger" type="button" data-rider-open>VIEW SETUP // DOSSIER</button></div></article>
+    <article class="rider-card" data-rider-id="sam"><div class="rider-photo" data-initial="SL" role="img" aria-label="Illustrated grayscale portrait placeholder for Sam Lee"><svg class="rider-portrait-art" viewBox="0 0 300 290" aria-hidden="true"><use href="#rider-portrait"></use></svg></div><div class="rider-info"><h2>Sam Lee</h2><div class="rider-facts"><div><span>Stance</span><strong>Regular</strong></div><div><span>Hometown</span><strong>Portland, OR</strong></div></div><button class="rider-setup-trigger" type="button" data-rider-open>VIEW SETUP // DOSSIER</button></div></article>
+    <article class="rider-card" data-rider-id="casey"><div class="rider-photo" data-initial="CR" role="img" aria-label="Illustrated grayscale portrait placeholder for Casey Rivers"><svg class="rider-portrait-art" viewBox="0 0 300 290" aria-hidden="true"><use href="#rider-portrait"></use></svg></div><div class="rider-info"><h2>Casey Rivers</h2><div class="rider-facts"><div><span>Stance</span><strong>Goofy</strong></div><div><span>Hometown</span><strong>Austin, TX</strong></div></div><button class="rider-setup-trigger" type="button" data-rider-open>VIEW SETUP // DOSSIER</button></div></article>
 </div>
 <section class="clip-section"><div class="section-kicker">SESSION TAPES / 001—003</div><h2 class="section-heading">A few clips.<br>More to come.</h2><div class="clip-grid">
   <article class="clip-card"><div class="clip-thumb" aria-hidden="true">▶</div><div class="clip-copy"><small>CLIP 001 / STREET</small><h3>Downtown after dark</h3><p>A sample edit concept featuring ledge lines, night lights, and the crew keeping the session alive.</p></div></article>
   <article class="clip-card"><div class="clip-thumb" aria-hidden="true">▶</div><div class="clip-copy"><small>CLIP 002 / PARK</small><h3>Concrete hours</h3><p>A sample park-session feature built around lines, transitions, and pushing each other's limits.</p></div></article>
   <article class="clip-card"><div class="clip-thumb" aria-hidden="true">▶</div><div class="clip-copy"><small>CLIP 003 / RAW</small><h3>Keep rolling</h3><p>A sample raw-footage feature for the makes, misses, and moments between tricks.</p></div></article>
 </div></section></section>
+  <div class="rider-modal-backdrop" data-rider-modal hidden>
+    <section class="rider-modal" data-rider-dialog role="dialog" aria-modal="true" aria-labelledby="rider-modal-name" tabindex="-1">
+      <button class="rider-modal-close" type="button" data-rider-close aria-label="Close rider dossier">×</button>
+      <div class="section-kicker">MORBID RIDER / SETUP DOSSIER</div>
+      <h2 class="rider-modal-name" id="rider-modal-name" data-rider-name></h2>
+      <p class="rider-modal-alias" data-rider-alias></p>
+      <div class="rider-modal-facts">
+        <div><span>HOMETOWN</span><strong data-rider-hometown></strong></div>
+        <div><span>STANCE</span><strong data-rider-stance></strong></div>
+        <div class="rider-modal-deck"><span>SIGNATURE DECK</span><strong data-rider-deck></strong></div>
+      </div>
+      <section class="rider-modal-hardware" aria-labelledby="rider-hardware-heading">
+        <h3 id="rider-hardware-heading">Hardware / setup</h3>
+        <dl>
+          <div><dt>TRUCKS</dt><dd data-rider-trucks></dd></div>
+          <div><dt>WHEELS</dt><dd data-rider-wheels></dd></div>
+          <div><dt>BEARINGS</dt><dd data-rider-bearings></dd></div>
+          <div><dt>GRIP</dt><dd data-rider-grip></dd></div>
+        </dl>
+      </section>
+      <div class="rider-modal-story">
+        <div><span>FAVORITE SPOT</span><strong data-rider-spot></strong></div>
+        <div><span>FIELD NOTES</span><p data-rider-bio></p></div>
+      </div>
+      <a class="btn rider-modal-shop" href="products.html">SHOP THIS DECK <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
 </main>
   <section class="newsletter">
     <div class="newsletter-inner">

@@ -37,6 +37,146 @@
     if (mobileNav) mobileNav.hidden = expanded;
   });
 
+  // Team page: show a poster until the featured video has a usable source.
+  const tapeVideo = $('[data-vhs-video]');
+  const tapePoster = $('[data-vhs-poster]');
+  if (tapeVideo && tapePoster) {
+    const hasVideoSource = tapeVideo.hasAttribute('src') ||
+      $$('source', tapeVideo).some(source => Boolean(source.getAttribute('src')));
+    if (hasVideoSource) {
+      tapeVideo.hidden = false;
+      tapePoster.hidden = true;
+      tapeVideo.addEventListener('error', () => {
+        tapeVideo.hidden = true;
+        tapePoster.hidden = false;
+      });
+    } else {
+      tapeVideo.hidden = true;
+      tapePoster.hidden = false;
+    }
+  }
+
+  // Rider setup dossiers use sample team data until confirmed profiles are available.
+  const riderProfiles = {
+    jay: {
+      name: 'Jay Moreno', alias: '"Graveyard Shift"', hometown: 'Tucson, AZ', stance: 'Regular',
+      deck: '8.25" "Blackout" Pro Model', trucks: 'Independent Stage 11, 144mm',
+      wheels: 'Spitfire Formula Four, 54mm', bearings: 'Bones Reds', grip: 'Mob Grip',
+      spot: 'The Tucson Drain',
+      bio: 'Jay hunts the roughest ledges after the heat breaks. One more try usually turns into one more hour.'
+    },
+    alex: {
+      name: 'Alex Kim', alias: '"Static"', hometown: 'Phoenix, AZ', stance: 'Goofy',
+      deck: '8.0" "Dead Letter" Pro Model', trucks: 'Thunder Polished, 147mm',
+      wheels: 'OJ Plain Jane, 52mm', bearings: 'Bronson G3', grip: 'Jessup',
+      spot: 'The Civic Center Banks',
+      bio: 'Alex keeps it quick and technical, finding new lines in spots most people pass without looking.'
+    },
+    maya: {
+      name: 'Maya Reyes', alias: '"Wrecking Crew"', hometown: 'San Diego, CA', stance: 'Regular',
+      deck: '8.25" "Dead Signal" Pro Model', trucks: 'Venture V-Light, 5.6',
+      wheels: 'Spitfire Formula Four, 53mm', bearings: 'Bronson G3', grip: 'Mob Grip',
+      spot: 'The Harbor Wall',
+      bio: 'Maya brings a stubborn eye for lines and a calm approach to spots that look impossible at first glance.'
+    },
+    drew: {
+      name: 'Drew Taylor', alias: '"Ditch Witch"', hometown: 'Denver, CO', stance: 'Goofy',
+      deck: '8.5" "Grave Shift" Pro Model', trucks: 'Independent Stage 11, 159mm',
+      wheels: 'Spitfire Formula Four, 56mm', bearings: 'Bones Reds', grip: 'Mob Grip',
+      spot: 'The South Platte Ditch',
+      bio: 'Drew likes wide turns, crusty transitions, and the kind of terrain that leaves a mark on the board.'
+    },
+    sam: {
+      name: 'Sam Lee', alias: '"Afterhours"', hometown: 'Portland, OR', stance: 'Regular',
+      deck: '8.25" "Last Rites" Pro Model', trucks: 'Thunder Polished, 148mm',
+      wheels: 'Bones STF, 54mm', bearings: 'Bones Reds', grip: 'Jessup',
+      spot: 'The Burnside underpass',
+      bio: 'Sam is usually the last one at the spot, stacking quiet lines under streetlights and filming the walk home.'
+    },
+    casey: {
+      name: 'Casey Rivers', alias: '"Dead Air"', hometown: 'Austin, TX', stance: 'Goofy',
+      deck: '8.0" "Dead Letter" Pro Model', trucks: 'Venture V-Light, 5.2',
+      wheels: 'OJ Plain Jane, 52mm', bearings: 'Bronson G3', grip: 'Mob Grip',
+      spot: 'The east-side loading docks',
+      bio: 'Casey turns forgotten loading zones into a session and never leaves before trying the line one last time.'
+    }
+  };
+  const riderModal = $('[data-rider-modal]');
+  if (riderModal) {
+    const riderDialog = $('[data-rider-dialog]', riderModal);
+    const riderClose = $('[data-rider-close]', riderModal);
+    let riderReturnFocus = null;
+    let bodyOverflowBeforeRiderModal = '';
+
+    function openRiderModal(card) {
+      const rider = riderProfiles[card.dataset.riderId];
+      if (!rider || !riderDialog) return;
+      const fields = {
+        '[data-rider-name]': rider.name,
+        '[data-rider-alias]': `AKA ${rider.alias}`,
+        '[data-rider-hometown]': rider.hometown,
+        '[data-rider-stance]': rider.stance,
+        '[data-rider-deck]': rider.deck,
+        '[data-rider-trucks]': rider.trucks,
+        '[data-rider-wheels]': rider.wheels,
+        '[data-rider-bearings]': rider.bearings,
+        '[data-rider-grip]': rider.grip,
+        '[data-rider-spot]': rider.spot,
+        '[data-rider-bio]': rider.bio
+      };
+      Object.entries(fields).forEach(([selector, value]) => {
+        const field = $(selector, riderModal);
+        if (field) field.textContent = value;
+      });
+      riderReturnFocus = document.activeElement;
+      bodyOverflowBeforeRiderModal = document.body.style.overflow;
+      riderModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      riderClose?.focus();
+    }
+
+    function closeRiderModal() {
+      if (!riderModal || riderModal.hidden) return;
+      riderModal.hidden = true;
+      document.body.style.overflow = bodyOverflowBeforeRiderModal;
+      if (riderReturnFocus && typeof riderReturnFocus.focus === 'function') riderReturnFocus.focus();
+      riderReturnFocus = null;
+    }
+
+    document.addEventListener('click', event => {
+      const card = event.target.closest('[data-rider-id]');
+      if (card) openRiderModal(card);
+    });
+    riderClose?.addEventListener('click', closeRiderModal);
+    riderModal.addEventListener('click', event => {
+      if (event.target === riderModal) closeRiderModal();
+    });
+    document.addEventListener('keydown', event => {
+      if (riderModal.hidden) return;
+      if (event.key === 'Escape') {
+        closeRiderModal();
+        return;
+      }
+      if (event.key !== 'Tab' || !riderDialog) return;
+      const focusable = $$('button:not([disabled]), a[href]', riderDialog)
+        .filter(element => !element.hasAttribute('hidden'));
+      if (!focusable.length) {
+        event.preventDefault();
+        riderDialog.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !riderDialog.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
   // Demo cart persists locally with one line per selected product variant.
   const savedCart = storage.get('morbid-cart', []);
   let cart = Array.isArray(savedCart) ? savedCart.map(item => {
