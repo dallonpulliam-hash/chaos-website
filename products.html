@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Shop MORBID skateboard decks and independent skate goods.">
   <title>Shop Decks & Goods — MORBID Skateboards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,8 +29,8 @@
 .product-toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--border);font:10px var(--font-mono);color:var(--muted);text-transform:uppercase}
 .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:30px 0 90px}
 .product-card{border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column}
-.product-art{height:310px;background:#242421;display:grid;place-items:center;position:relative;overflow:hidden}
-.deck-shape{width:105px;height:255px;border-radius:48% 48% 43% 43%;border:7px solid #b47c48;background:repeating-linear-gradient(90deg,#d7a873 0 12px,#b77d49 13px 20px);transform:rotate(18deg);box-shadow:18px 18px 0 rgba(0,0,0,.2);position:relative}
+.product-art{height:310px;background:var(--surface-2);display:grid;place-items:center;position:relative;overflow:hidden}
+.deck-shape{width:105px;height:255px;border-radius:48% 48% 43% 43%;border:7px solid #b47c48;background:repeating-linear-gradient(90deg,#d7a873 0 12px,#b77d49 13px 20px);transform:rotate(18deg);outline:1px solid var(--border);position:relative}
 .deck-shape:after{content:attr(data-mark);position:absolute;inset:0;display:grid;place-items:center;font:43px var(--font-display);color:#29221b;writing-mode:vertical-rl}
 .product-art.alt .deck-shape{background:repeating-linear-gradient(90deg,#d8d0c2 0 12px,#9f9584 13px 20px);transform:rotate(-18deg)}
 .product-art.red .deck-shape{background:repeating-linear-gradient(90deg,#bd342d 0 12px,#77231f 13px 20px);border-color:#d49a64}
@@ -37,29 +40,29 @@
 .product-info p{font-size:12px;color:var(--muted);line-height:1.7;flex:1}
 .product-buy{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}
 .product-price{font:14px var(--font-mono)}
-.product-buy button{border:0;background:var(--accent);color:#fff;padding:12px 14px;font:10px var(--font-mono);cursor:pointer}
+.product-buy button{border:1px solid var(--accent);background:var(--accent);color:#fff;padding:12px 14px;font:10px var(--font-mono);cursor:pointer}
 .product-buy button:hover{filter:brightness(1.15)}
 @media(max-width:850px){.product-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.product-grid{grid-template-columns:1fr}.product-art{height:280px}}
 </style>
-<section class="page-shell"><div class="page-intro"><div class="eyebrow">THE MORBID SUPPLY / HARDWARE FOR YOUR NEXT SESSION</div><h1>Decks & goods.</h1><p>Simple essentials for people who spend more time skating than talking about skating. Explore the sample MORBID collection below.</p></div>
-<div class="product-toolbar"><span>01 — 06 / DECK COLLECTION</span><span>DEMO CATALOG · PRICES IN USD</span></div>
+<section class="page-shell"><div class="page-intro"><div class="eyebrow">THE MORBID SUPPLY / HARDWARE FOR AFTER DARK</div><h1>Decks & goods.</h1><p>Built for rough ground, late pushes, and the long way home. Pick your weapon from the MORBID underground collection.</p></div>
+<div class="product-toolbar"><span>01 — 06 / THE DECK WALL</span><span>FIELD ISSUE · PRICES IN USD</span></div>
 <div class="product-grid">
-  <article class="product-card"><div class="product-art"><div class="deck-shape" data-mark="MORBID"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.25"</span><h2>Core Morbid Deck</h2><p>All-around street shape with a classic concave profile. A dependable daily driver for your regular spots.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Core Morbid Deck — 8.25" data-price="59">ADD TO CART +</button></div></div></article>
-  <article class="product-card"><div class="product-art alt"><div class="deck-shape" data-mark="NO RULES"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.0"</span><h2>No Rules Deck</h2><p>A versatile shape for technical street skating, ledges, and everything you find along the way.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="No Rules Deck — 8.0" data-price="59">ADD TO CART +</button></div></div></article>
-  <article class="product-card"><div class="product-art red"><div class="deck-shape" data-mark="DISORDER"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.5"</span><h2>Disorder Deck</h2><p>A little more platform under your feet for bigger setups and a confident ride.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Disorder Deck — 8.5" data-price="59">ADD TO CART +</button></div></div></article>
-  <article class="product-card"><div class="product-art alt"><div class="deck-shape" data-mark="STATIC"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.25"</span><h2>Static Deck</h2><p>Clean graphics and a familiar shape. Built for sessions that don't end when the sun goes down.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Static Deck — 8.25" data-price="59">ADD TO CART +</button></div></div></article>
-  <article class="product-card"><div class="product-art red"><div class="deck-shape" data-mark="AFTERHOURS"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.25"</span><h2>Afterhours Deck</h2><p>For the last-light push and the one-more-try mindset. A classic board with a loud graphic.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Afterhours Deck — 8.25" data-price="59">ADD TO CART +</button></div></div></article>
-  <article class="product-card"><div class="product-art"><div class="deck-shape" data-mark="MORBID"></div></div><div class="product-info"><span class="product-meta">APPAREL / ONE SIZE FITS MOST</span><h2>Morbid Beanie</h2><p>A low-key staple for early starts, late finishes, and cold mornings at the spot.</p><div class="product-buy"><span class="product-price">$24.00</span><button data-add-to-cart data-product-name="Morbid Beanie" data-price="24">ADD TO CART +</button></div></div></article>
+  <article class="product-card"><div class="product-art"><div class="deck-shape" data-mark="MORBID"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.25"</span><h2>Blackout Deck</h2><p>A street-ready shape for scuffed ledges, rough landings, and long sessions after dark.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Blackout Deck — 8.25" data-price="59">ADD TO THE HAUL +</button></div></div></article>
+  <article class="product-card"><div class="product-art alt"><div class="deck-shape" data-mark="DEAD LETTER"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.0"</span><h2>Dead Letter Deck</h2><p>An 8.0 for tight lines, quick flicks, and whatever waits beyond the streetlight.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Dead Letter Deck — 8.0" data-price="59">ADD TO THE HAUL +</button></div></div></article>
+  <article class="product-card"><div class="product-art red"><div class="deck-shape" data-mark="GRAVE SHIFT"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.5"</span><h2>Grave Shift Deck</h2><p>An 8.5 platform for wide turns and heavy lines when the spot calls for more room.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Grave Shift Deck — 8.5" data-price="59">ADD TO THE HAUL +</button></div></div></article>
+  <article class="product-card"><div class="product-art alt"><div class="deck-shape" data-mark="DEAD SIGNAL"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.25"</span><h2>Dead Signal Deck</h2><p>A familiar 7-ply setup dressed for the hours when the streets go quiet.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Dead Signal Deck — 8.25" data-price="59">ADD TO THE HAUL +</button></div></div></article>
+  <article class="product-card"><div class="product-art red"><div class="deck-shape" data-mark="LAST RITES"></div></div><div class="product-info"><span class="product-meta">7-PLY MAPLE / 8.25"</span><h2>Last Rites Deck</h2><p>For the final push before sunrise: familiar maple construction, no quiet graphics.</p><div class="product-buy"><span class="product-price">$59.00</span><button data-add-to-cart data-product-name="Last Rites Deck — 8.25" data-price="59">ADD TO THE HAUL +</button></div></div></article>
+  <article class="product-card"><div class="product-art"><div class="deck-shape" data-mark="NIGHT WATCH"></div></div><div class="product-info"><span class="product-meta">APPAREL / ONE SIZE FITS MOST</span><h2>Night Watch Beanie</h2><p>A low-key layer for cold starts, late finishes, and the walk back from the spot.</p><div class="product-buy"><span class="product-price">$24.00</span><button data-add-to-cart data-product-name="Night Watch Beanie" data-price="24">ADD TO THE HAUL +</button></div></div></article>
 </div></section>
 </main>
   <section class="newsletter">
     <div class="newsletter-inner">
-      <div class="newsletter-copy"><div class="eyebrow">STAY IN THE LOOP</div><h2>DON'T MISS THE MORBID.</h2><p>New decks, new drops, videos, and everything in between.</p></div>
+      <div class="newsletter-copy"><div class="eyebrow">AFTER-HOURS DISPATCH</div><h2>GET THE FIELD NOTES.</h2><p>New decks, raw footage, and field notes from the MORBID underground.</p></div>
       <form class="newsletter-form" data-newsletter-form>
         <label class="sr-only" for="newsletter-email">Email address</label>
         <input id="newsletter-email" type="email" placeholder="YOUR EMAIL ADDRESS" required>
-        <button type="submit">SIGN UP →</button>
+        <button type="submit">GET IN →</button>
         <p data-newsletter-message aria-live="polite"></p>
       </form>
     </div>

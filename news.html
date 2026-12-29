@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Stories, articles, and video premiere notes from the MORBID skateboarding zine.">
   <title>Newsprint — MORBID Skateboards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -27,19 +30,20 @@
 .news-masthead h1{font:clamp(75px,13vw,160px)/.78 var(--font-display);margin:18px 0 0;text-transform:uppercase}
 .news-masthead p{font:10px var(--font-mono);color:var(--muted);letter-spacing:.1em}
 .feature-story{display:grid;grid-template-columns:1.2fr .8fr;border-bottom:1px solid var(--border);margin-bottom:55px}
-.feature-art{min-height:410px;background:#262521;display:grid;place-items:center;overflow:hidden;position:relative}
-.feature-art:before{content:'FIELD NOTES';font:clamp(60px,10vw,125px)/.8 var(--font-display);color:#38362f;transform:rotate(-12deg)}
+.feature-art{min-height:410px;background:var(--surface-2);display:grid;place-items:center;overflow:hidden;position:relative}
+.feature-art:before{content:'FIELD NOTES';font:clamp(60px,10vw,125px)/.8 var(--font-display);color:var(--border);transform:rotate(-12deg)}
 .feature-art strong{position:absolute;font:clamp(60px,9vw,110px)/.8 var(--font-display);color:var(--accent);transform:rotate(-9deg);text-align:center}
 .feature-copy{padding:clamp(25px,5vw,65px);display:flex;flex-direction:column;justify-content:center}
 .story-meta{font:10px var(--font-mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
 .feature-copy h2{font:clamp(42px,6vw,76px)/.88 var(--font-display);text-transform:uppercase;margin:20px 0}
 .feature-copy p{color:var(--muted);font-size:14px;line-height:1.8}
-.read-button{align-self:flex-start;border:0;border-bottom:1px solid var(--accent);background:none;padding:10px 0;color:var(--text);font:11px var(--font-mono);cursor:pointer;text-transform:uppercase;margin-top:12px}
+.read-button{align-self:flex-start;border:1px solid var(--border);background:none;padding:10px 12px;color:var(--text);font:11px var(--font-mono);cursor:pointer;text-transform:uppercase;margin-top:12px}
+.read-button:hover{border-color:var(--accent);background:var(--accent);color:#fff}
 .story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;padding:0 0 85px}
 .story-card{border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column}
-.story-art{aspect-ratio:16/10;background:linear-gradient(135deg,#37352f,#1c1c1a);display:grid;place-items:center;font:clamp(45px,7vw,75px) var(--font-display);color:#555047}
-.story-card:nth-child(3n+2) .story-art{background:linear-gradient(135deg,#402923,#211a18)}
-.story-card:nth-child(3n) .story-art{background:linear-gradient(135deg,#26322e,#171d1b)}
+.story-art{aspect-ratio:16/10;background:linear-gradient(135deg,var(--surface-2),var(--bg));display:grid;place-items:center;font:clamp(45px,7vw,75px) var(--font-display);color:var(--muted)}
+.story-card:nth-child(3n+2) .story-art{background:linear-gradient(135deg,#321819,var(--bg))}
+.story-card:nth-child(3n) .story-art{background:linear-gradient(135deg,#252529,var(--bg))}
 .story-copy{padding:20px;display:flex;flex-direction:column;flex:1}
 .story-copy h3{font:29px/.92 var(--font-display);text-transform:uppercase;margin:13px 0}
 .story-copy p{font-size:12px;line-height:1.7;color:var(--muted);flex:1}
@@ -157,11 +161,11 @@
 </main>
   <section class="newsletter">
     <div class="newsletter-inner">
-      <div class="newsletter-copy"><div class="eyebrow">STAY IN THE LOOP</div><h2>DON'T MISS THE MORBID.</h2><p>New decks, new drops, videos, and everything in between.</p></div>
+      <div class="newsletter-copy"><div class="eyebrow">AFTER-HOURS DISPATCH</div><h2>GET THE FIELD NOTES.</h2><p>New decks, raw footage, and field notes from the MORBID underground.</p></div>
       <form class="newsletter-form" data-newsletter-form>
         <label class="sr-only" for="newsletter-email">Email address</label>
         <input id="newsletter-email" type="email" placeholder="YOUR EMAIL ADDRESS" required>
-        <button type="submit">SIGN UP →</button>
+        <button type="submit">GET IN →</button>
         <p data-newsletter-message aria-live="polite"></p>
       </form>
     </div>

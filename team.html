@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Meet the MORBID skate team, explore rider profiles, and browse session clip features.">
   <title>The Team — MORBID Skateboards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,11 +29,11 @@
 .team-intro-note{font:10px var(--font-mono);color:var(--muted);padding:18px 0;border-bottom:1px solid var(--border)}
 .roster-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;padding:35px 0 85px}
 .rider-card{border:1px solid var(--border);background:var(--surface)}
-.rider-photo{height:290px;background:#292925;display:grid;place-items:center;position:relative;overflow:hidden}
-.rider-photo:before{content:attr(data-initial);font:clamp(130px,18vw,220px)/1 var(--font-display);color:#3a3933;transform:rotate(-10deg)}
+.rider-photo{height:290px;background:var(--surface-2);display:grid;place-items:center;position:relative;overflow:hidden}
+.rider-photo:before{content:attr(data-initial);font:clamp(130px,18vw,220px)/1 var(--font-display);color:var(--border);transform:rotate(-10deg)}
 .rider-photo:after{content:'MORBID RIDER';position:absolute;bottom:15px;left:17px;font:9px var(--font-mono);letter-spacing:.15em;color:#d6d0c5}
-.rider-card:nth-child(2n) .rider-photo{background:#302522}
-.rider-card:nth-child(3n) .rider-photo{background:#252b2a}
+.rider-card:nth-child(2n) .rider-photo{background:var(--surface)}
+.rider-card:nth-child(3n) .rider-photo{background:var(--surface-2)}
 .rider-info{padding:20px}
 .rider-info h2{font:34px/.9 var(--font-display);text-transform:uppercase;margin:0 0 15px}
 .rider-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--border);padding-top:14px}
@@ -66,11 +69,11 @@
 </main>
   <section class="newsletter">
     <div class="newsletter-inner">
-      <div class="newsletter-copy"><div class="eyebrow">STAY IN THE LOOP</div><h2>DON'T MISS THE MORBID.</h2><p>New decks, new drops, videos, and everything in between.</p></div>
+      <div class="newsletter-copy"><div class="eyebrow">AFTER-HOURS DISPATCH</div><h2>GET THE FIELD NOTES.</h2><p>New decks, raw footage, and field notes from the MORBID underground.</p></div>
       <form class="newsletter-form" data-newsletter-form>
         <label class="sr-only" for="newsletter-email">Email address</label>
         <input id="newsletter-email" type="email" placeholder="YOUR EMAIL ADDRESS" required>
-        <button type="submit">SIGN UP →</button>
+        <button type="submit">GET IN →</button>
         <p data-newsletter-message aria-live="polite"></p>
       </form>
     </div>

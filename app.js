@@ -61,7 +61,7 @@
     const count = cart.reduce((sum, item) => sum + item.qty, 0);
     countNodes.forEach(node => node.textContent = count);
     if (cartItems) {
-      if (!cart.length) cartItems.innerHTML = '<p class="cart-empty">Your cart is empty. Find something worth skating.</p>';
+      if (!cart.length) cartItems.innerHTML = '<p class="cart-empty">Your cart is empty. The night is still young.</p>';
       else cartItems.innerHTML = cart.map((item, index) => `
         <div class="cart-item">
           <div><strong>${escapeHTML(item.name)}</strong><small>${money(item.price)} each</small></div>
@@ -92,7 +92,7 @@
   document.addEventListener('click', event => {
     const add = event.target.closest('[data-add-to-cart]');
     if (add) {
-      const name = add.dataset.productName || 'MORBID product';
+      const name = add.dataset.productName || 'MORBID underground gear';
       const price = Number(add.dataset.price);
       if (Number.isFinite(price) && price >= 0) addToCart(name, price);
     }
@@ -118,7 +118,7 @@
     event.preventDefault();
     const input = $('input[type="email"]', form);
     const message = $('[data-newsletter-message]', form);
-    if (message) message.textContent = input?.value ? 'Thanks — newsletter signup is in demo mode. Connect your mailing-list service to collect subscribers.' : 'Enter a valid email address.';
+    if (message) message.textContent = input?.value ? 'Signal received — signup is in demo mode. Connect a mailing-list service to collect addresses.' : 'Enter a valid email address.';
     form.reset();
   }));
 })();

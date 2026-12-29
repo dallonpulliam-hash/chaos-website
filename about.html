@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Learn the MORBID brand story, traditional 7-ply maple deck construction, and contact the team about wholesale.">
   <title>About MORBID — Independent Skateboarding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,9 +31,9 @@
 .about-hero h1{font:clamp(76px,12vw,160px)/.83 var(--font-display);text-transform:uppercase;letter-spacing:-.045em;margin:24px 0}
 .about-hero h1 span{color:var(--accent);display:block}
 .about-hero-copy p{max-width:540px;color:var(--muted);font-size:17px;line-height:1.8;margin-top:16px}
-.about-hero-art{min-height:480px;position:relative;overflow:hidden;background:#1a1a1a;display:flex;align-items:center;justify-content:center;padding:35px}
-.about-hero-art:before{content:'C';position:absolute;font:clamp(300px,45vw,650px)/1 var(--font-display);color:#292929;transform:rotate(-12deg)}
-.hero-stamp{position:relative;z-index:1;width:min(75%,380px);aspect-ratio:1;border:8px solid #e8e4dc;border-radius:50%;color:#e8e4dc;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:rotate(-12deg);outline:2px solid #e8e4dc;outline-offset:8px}
+.about-hero-art{min-height:480px;position:relative;overflow:hidden;background:var(--surface-2);display:flex;align-items:center;justify-content:center;padding:35px}
+.about-hero-art:before{content:'M';position:absolute;font:clamp(300px,45vw,650px)/1 var(--font-display);color:var(--border);transform:rotate(-12deg)}
+.hero-stamp{position:relative;z-index:1;width:min(75%,380px);aspect-ratio:1;border:8px solid var(--text);border-radius:50%;color:var(--text);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:rotate(-12deg);outline:2px solid var(--text);outline-offset:8px}
 .hero-stamp strong{font:clamp(65px,10vw,125px)/.9 var(--font-display)}
 .hero-stamp span{font:10px var(--font-mono);letter-spacing:.2em;margin-top:16px}
 .about-section{padding:clamp(65px,9vw,125px) 0;border-bottom:1px solid var(--border)}
@@ -38,14 +41,14 @@
 .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
 .story-copy p,.construction-intro{color:var(--muted);line-height:1.9;margin-bottom:20px;font-size:15px}
 .story-pullquote{border-left:4px solid var(--accent);padding:12px 0 12px 28px;margin-top:35px;font:clamp(30px,4vw,48px)/1.05 var(--font-display);text-transform:uppercase}
-.story-art{min-height:440px;background:#242424;color:#e8e4dc;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:30px}
+.story-art{min-height:440px;background:var(--surface-2);color:var(--text);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:30px}
 .story-art:before{content:'NO RULES';position:absolute;font:clamp(65px,10vw,130px)/.8 var(--font-display);text-align:center;transform:rotate(-15deg);opacity:.12}
 .story-art-label{position:relative;z-index:1;font:clamp(42px,6vw,75px)/.9 var(--font-display);text-align:center;transform:rotate(-8deg)}
 .story-art-label span{display:block;color:var(--accent)}
 .construction-intro{max-width:700px;margin-bottom:55px}
 .construction-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
-.plywood-visual{min-height:440px;background:#202020;padding:50px 35px;display:flex;flex-direction:column;justify-content:center;gap:7px;overflow:hidden}
-.ply-layer{height:29px;border:1px solid #a87843;background:linear-gradient(90deg,#b77e48,#e0b77d 45%,#a66c3d);transform:skewY(-7deg);box-shadow:0 4px 0 #684328;position:relative}
+.plywood-visual{min-height:440px;background:var(--surface-2);padding:50px 35px;display:flex;flex-direction:column;justify-content:center;gap:7px;overflow:hidden}
+.ply-layer{height:29px;border:1px solid #a87843;background:linear-gradient(90deg,#b77e48,#e0b77d 45%,#a66c3d);transform:skewY(-7deg);position:relative}
 .ply-layer:nth-child(even){background:linear-gradient(90deg,#e0b77d,#b77e48 55%,#d5a66d);transform:skewY(7deg)}
 .ply-layer:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent 12px,rgba(70,40,20,.12) 13px,transparent 15px)}
 .ply-caption{color:#b8b8b8;font:10px var(--font-mono);letter-spacing:.12em;text-align:center;margin-top:25px}
@@ -72,7 +75,7 @@
 .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--accent)}
 .form-field textarea{min-height:145px;resize:vertical}
 .form-submit{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.inquiry-submit{background:var(--accent);color:#fff;border:0;padding:17px 28px;font:12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.inquiry-submit{background:var(--accent);color:#fff;border:1px solid var(--accent);padding:17px 28px;font:12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .form-disclaimer{color:var(--muted);font-size:11px;line-height:1.6;max-width:270px}
 @media(max-width:800px){.about-hero{grid-template-columns:1fr}.about-hero-art{min-height:360px}.story-grid,.construction-layout,.inquiry-grid{grid-template-columns:1fr;gap:40px}.values-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.about-container{width:calc(100% - 32px)}.about-hero-copy{padding:65px 24px}.about-hero-art{min-height:300px}.values-grid,.inquiry-form{grid-template-columns:1fr}.value-card{min-height:auto}.form-field.full-width,.form-submit{grid-column:auto}.plywood-visual{min-height:330px;padding:35px 20px}}
@@ -103,11 +106,11 @@
 </main>
   <section class="newsletter">
     <div class="newsletter-inner">
-      <div class="newsletter-copy"><div class="eyebrow">STAY IN THE LOOP</div><h2>DON'T MISS THE MORBID.</h2><p>New decks, new drops, videos, and everything in between.</p></div>
+      <div class="newsletter-copy"><div class="eyebrow">AFTER-HOURS DISPATCH</div><h2>GET THE FIELD NOTES.</h2><p>New decks, raw footage, and field notes from the MORBID underground.</p></div>
       <form class="newsletter-form" data-newsletter-form>
         <label class="sr-only" for="newsletter-email">Email address</label>
         <input id="newsletter-email" type="email" placeholder="YOUR EMAIL ADDRESS" required>
-        <button type="submit">SIGN UP →</button>
+        <button type="submit">GET IN →</button>
         <p data-newsletter-message aria-live="polite"></p>
       </form>
     </div>
